@@ -557,7 +557,7 @@ window.WOT_CATALOG = {
     {
         id: 35,
         wave: 9,
-        name: "Hellcat",
+        name: "M18 Hellcat",
         tankType: "Tank Destroyer",
         nation: "American",
         points: 41,
@@ -1121,7 +1121,7 @@ window.WOT_CATALOG = {
         modifiers: [],
         abilities: [{ id: "ignore_cover_bonus_on_hit", trigger: "before_defence_dice", success: "hit", target: "defending_tank", duration: "rest_of_phase" }],
         restrictions: { allOf: [{ type: "tankType", value: "light" }] },
-        removeAbilities: [], availability: ["Chaffee", "T-70"], unique: 0
+        removeAbilities: [], availability: ["M24 Chaffee", "T-70"], unique: 0
     },
     {
         id: 4, name: "Improved Communications", points: 4, type: "Equipment",
@@ -1129,7 +1129,7 @@ window.WOT_CATALOG = {
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [{ id: "platoon_initiative_bonus", value: 2, stat: "initiative", phase: "shooting", target: "friendly_tanks", condition: "lower_base_initiative_than_owner" }],
         restrictions: { allOf: [{ type: "tankType", value: "light" }] },
-        removeAbilities: [], availability: ["Crusader", "Chaffee"], unique: 0
+        removeAbilities: [], availability: ["Crusader", "M24 Chaffee"], unique: 0
     },
     {
         id: 5, name: "Improved Rotation Mechanism", points: 3, type: "Equipment",
@@ -1197,7 +1197,7 @@ window.WOT_CATALOG = {
         modifiers: [],
         abilities: [{ id: "platoon_initiative_bonus_on_destruction", stat: "initiative", value: 1, target: "other_friendly_tanks", duration: "end_of_next_turn" }],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
-        removeAbilities: [], availability: ["Starter sets", "Cromwell", "KV-1S", "Chaffee", "Nashorn"], unique: 0
+        removeAbilities: [], availability: ["Starter sets", "Cromwell", "KV-1S", "M24 Chaffee", "Nashorn"], unique: 0
     },
     {
         id: 12, name: "Camouflage Net", points: 6, type: "Equipment",
@@ -1417,7 +1417,7 @@ window.WOT_CATALOG = {
             { id: "defensive_survivability_roll", trigger: "before_defence_dice", success: ["critical_hit", "hit"], modifier: { stat: "survivability", value: 1 }, condition: "light_tank" }
         ],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
-        removeAbilities: [], availability: ["Crusader", "Chaffee", "T-70"], unique: 0
+        removeAbilities: [], availability: ["Crusader", "M24 Chaffee", "T-70"], unique: 0
     },
     {
         id: 38, name: "Manual Fire Extinguisher", points: 1, type: "Consumable",
@@ -1641,7 +1641,7 @@ window.WOT_CATALOG = {
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [{ id: "reduce_movement_for_target_defence", value: 1, phase: "shooting", target: "defending_tank" }],
         restrictions: { allOf: [{ type: "nation", value: "American" }] },
-        removeAbilities: [], availability: "Chaffee", unique: 1
+        removeAbilities: [], availability: "M24 Chaffee", unique: 1
     },
     {
         id: 64, name: "Michael Hanneman", points: 8, type: "Driver",
