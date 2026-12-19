@@ -2521,7 +2521,91 @@
 
     render();
   });
-
+  
+  function getEquippableOnText(card) {
+    const restrictions = card.restrictions;
+  
+    if (!restrictions) {
+      return card.equippableOn || "Not specified";
+    }
+  
+    if (typeof restrictions === "string") {
+      return restrictions || "Not specified";
+    }
+  
+    if (Array.isArray(restrictions)) {
+      return restrictions.join("; ") || "Not specified";
+    }
+  
+    function describeRule(rule) {
+      if (!rule || !rule.type) return "";
+  
+      const value = rule.value ?? "";
+  
+      switch (rule.type.toLowerCase()) {
+        case "vehicle":
+          return value === "any" ? "Any vehicle" : `Vehicle: ${value}`;
+  
+        case "tank":
+          return `Tank: ${value}`;
+  
+        case "tanktype":
+          return `Tank type: ${value.replace(/_/g, " ")}`;
+  
+        case "nation":
+          if (value === "not_russian") return "Any nation except Russian";
+          return `Nation: ${value}`;
+  
+        case "ability":
+          return rule.operator === "absent"
+            ? `Without ${value}`
+            : `Requires ${value}`;
+  
+        case "stat": {
+          const operators = {
+            ">=": "at least",
+            "<=": "at most",
+            ">": "more than",
+            "<": "less than",
+            "=": "exactly"
+          };
+  
+          return `${rule.stat}: ${operators[rule.operator] || rule.operator} ${value}`;
+        }
+  
+        case "upgrade":
+          return rule.category
+            ? `Requires ${value} (${rule.category})`
+            : `Requires ${value}`;
+  
+        default:
+          return value ? `${rule.type}: ${value}` : "";
+      }
+    }
+  
+    const sections = [];
+  
+    if (restrictions.allOf?.length) {
+      sections.push(
+        restrictions.allOf
+          .map(describeRule)
+          .filter(Boolean)
+          .join(" AND ")
+      );
+    }
+  
+    if (restrictions.anyOf?.length) {
+      sections.push(
+        `(${restrictions.anyOf
+          .map(describeRule)
+          .filter(Boolean)
+          .join(" OR ")})`
+      );
+    }
+  
+    return sections.filter(Boolean).join(" AND ") || "Not specified";
+  }
+  
   document.addEventListener("click", (event) => {
     const cardInfo = event.target.closest("[data-card-info]");
     if (!cardInfo) return;
@@ -2552,7 +2636,7 @@
       ? card.restrictions
       : [card.restrictions || "All vehicles"];
 
-    elements["card-dialog-equippable"].textContent = restrictions.join(", ");
+    elements["card-dialog-equippable"].textContent = getEquippableOnText(card);
 
     const availability = Array.isArray(card.availability)
       ? card.availability
