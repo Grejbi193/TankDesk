@@ -500,7 +500,7 @@
     }).filter(Boolean);
   }
 
-  function compatibleUpgrade(tank, upgrade) {
+  function compatibleUpgrade(tank, upgrade, unit, currentSlotIndex) {
     const restrictions = upgrade.restrictions;
   
     const normalize = (value) =>
@@ -545,10 +545,47 @@
       return (aliases[expected] || [expected]).includes(tankType);
     }
   
+    function hasEquippedUpgrade(rule) {
+      if (!unit) return false;
+  
+      const expectedName = normalize(rule.value);
+      const expectedCategory = rule.category
+        ? normalize(rule.category)
+        : "";
+  
+      return (unit.upgradeSlots || []).some((slot, index) => {
+        // Ignore the slot currently being evaluated.
+        if (index === currentSlotIndex) return false;
+  
+        if (!slot.cardId && !slot.customName) return false;
+  
+        const equipped = slot.customName
+          ? slot
+          : upgradeById(slot.cardId);
+  
+        if (!equipped) return false;
+  
+        const nameMatches =
+          normalize(equipped.name || equipped.customName) === expectedName ||
+          normalize(equipped.id) === expectedName;
+  
+        if (!nameMatches) return false;
+  
+        if (!expectedCategory) return true;
+  
+        const slotCategory = normalize(slot.category);
+        const upgradeCategory = normalize(equipped.type);
+  
+        return (
+          slotCategory === expectedCategory ||
+          upgradeCategory === expectedCategory
+        );
+      });
+    }
+  
     function matchesRule(rule) {
       if (!rule) return true;
   
-      // Legacy string restrictions
       if (typeof rule === "string") {
         const value = normalize(rule);
   
@@ -626,9 +663,11 @@
         case "tanktype":
           return isTankType(value);
   
+        case "upgrade":
+          return hasEquippedUpgrade(rule);
+  
         case "ability": {
-          const ability = normalize(value);
-          const present = abilities.includes(ability);
+          const present = abilities.includes(normalize(value));
   
           if (
             rule.operator === "absent" ||
@@ -641,11 +680,7 @@
         }
   
         case "stat": {
-          const stat = normalize(rule.stat);
-          const actual = stat === "firepower"
-            ? firepower
-            : Number(tank[rule.stat]);
-  
+          const actual = Number(tank[rule.stat]);
           const expected = Number(value);
   
           if (!Number.isFinite(actual) || !Number.isFinite(expected)) {
@@ -679,6 +714,11 @@
         return matchesRule(group);
       }
   
+      // A single rule object, rather than an allOf/anyOf group.
+      if (!group.allOf && !group.anyOf && group.type) {
+        return matchesRule(group);
+      }
+  
       const allMatches = !Array.isArray(group.allOf) ||
         group.allOf.every(matchesRule);
   
@@ -688,23 +728,16 @@
       return allMatches && anyMatches;
     }
   
-    // No restrictions means the upgrade is available to every tank.
     if (!restrictions) return true;
   
-    // New structured format: { allOf: [], anyOf: [] }
-    if (
-      typeof restrictions === "object" &&
-      !Array.isArray(restrictions)
-    ) {
+    if (typeof restrictions === "object" && !Array.isArray(restrictions)) {
       return matchesGroup(restrictions);
     }
   
-    // Legacy array format: each entry is an alternative restriction group.
     if (Array.isArray(restrictions)) {
       return restrictions.some(matchesGroup);
     }
   
-    // Legacy single-string format.
     return matchesRule(restrictions);
   }
   
@@ -726,7 +759,7 @@
 
     return catalog.upgrades.filter((upgrade) =>
       definition?.types.includes(upgrade.type) &&
-      (upgrade.type === "Crew - Any" || compatibleUpgrade(tank, upgrade)) &&
+      (upgrade.type === "Crew - Any" || compatibleUpgrade(tank, upgrade, state.units[unitIndex], slotIndex)) &&
       (
         !isUniqueUpgrade(upgrade) ||
         String(upgrade.id) === String(slot.cardId) ||
