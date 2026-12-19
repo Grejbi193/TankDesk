@@ -2522,65 +2522,99 @@
     render();
   });
   
-  function getEquippableOnText(card) {
-    const restrictions = card.restrictions;
-  
-    if (!restrictions) {
-      return card.equippableOn || "Not specified";
-    }
-  
-    if (typeof restrictions === "string") {
-      return restrictions || "Not specified";
-    }
-  
-    function describeRule(rule) {
-      if (!rule || !rule.type) return "";
-  
-      const value = String(rule.value ?? "");
-  
-      switch (rule.type.toLowerCase()) {
-        case "vehicle":
-          return value === "any" ? "All vehicles" : value;
-  
-        case "tank":
-        case "tankname":
-          return value;
-  
-        case "tanktype":
-          return value.replace(/_/g, " ");
-  
-        case "nation":
-          return value === "not_russian"
-            ? "Any nation except Russian"
-            : value;
-  
-        case "ability":
-          return rule.operator === "absent"
-            ? `Without ${value}`
-            : `With ${value}`;
-  
-        case "stat": {
-          const operators = {
-            ">=": "at least",
-            "<=": "at most",
-            ">": "more than",
-            "<": "less than",
-            "=": "exactly",
-            "==": "exactly"
-          };
-  
-          return `${rule.stat} ${operators[rule.operator] || rule.operator} ${value}`;
-        }
-  
-        case "upgrade":
-          return rule.category
-            ? `${value} ${rule.category}`
-            : value;
-  
-        default:
-          return value;
+function getEquippableOnText(card) {
+  const restrictions = card.restrictions;
+
+  if (!restrictions) {
+    return card.equippableOn || "Not specified";
+  }
+
+  if (typeof restrictions === "string") {
+    return restrictions || "Not specified";
+  }
+
+  function describeRule(rule) {
+    if (!rule || !rule.type) return "";
+
+    const value = String(rule.value ?? "");
+
+    switch (rule.type.toLowerCase()) {
+      case "vehicle":
+        return value === "any" ? "All vehicles" : value;
+
+      case "tank":
+      case "tankname":
+        return value;
+
+      case "tanktype":
+        return value.replace(/_/g, " ");
+
+      case "nation":
+        return value === "not_russian"
+          ? "Any nation except Russian"
+          : value;
+
+      case "ability":
+        return rule.operator === "absent"
+          ? `Without ${value}`
+          : `With ${value}`;
+
+      case "stat": {
+        const operators = {
+          ">=": "or greater",
+          "<=": "or less",
+          ">": "more than",
+          "<": "less than",
+          "=": "exactly",
+          "==": "exactly"
+        };
+
+        return `${rule.stat} ${value} ${operators[rule.operator] || rule.operator}`;
       }
+
+      case "upgrade":
+        return rule.category
+          ? `${value} ${rule.category}`
+          : value;
+
+      default:
+        return value;
     }
+  }
+
+  function describeGroup(rules, separator) {
+    return rules
+      .map(describeRule)
+      .filter(Boolean)
+      .join(separator);
+  }
+
+  if (Array.isArray(restrictions)) {
+    return describeGroup(restrictions, "; ") || "Not specified";
+  }
+
+  if (typeof restrictions === "object") {
+    if (restrictions.type) {
+      return describeRule(restrictions) || "Not specified";
+    }
+
+    const parts = [];
+
+    if (Array.isArray(restrictions.allOf)) {
+      const allOf = describeGroup(restrictions.allOf, " and ");
+      if (allOf) parts.push(allOf);
+    }
+
+    if (Array.isArray(restrictions.anyOf)) {
+      const anyOf = describeGroup(restrictions.anyOf, "; ");
+      if (anyOf) parts.push(anyOf);
+    }
+
+    return parts.join(" and ") || "Not specified";
+  }
+
+  return "Not specified";
+}
   
     function describeGroup(rules, separator) {
       return rules
