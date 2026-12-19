@@ -2007,7 +2007,7 @@ window.WOT_CATALOG = {
                 { type: "stat", stat: "firepower", operator: ">=", value: 7 }
             ]
         },
-        removeAbilities: ["High Explosive"], availability: "", unique: 0
+        removeAbilities: [], availability: "", unique: 0
     },
     {
         id: 104, name: "Light HEAT Shell", points: 2, type: "Ammo",
@@ -2020,7 +2020,7 @@ window.WOT_CATALOG = {
                 { type: "stat", stat: "firepower", operator: "<=", value: 6 }
             ]
         },
-        removeAbilities: ["High Explosive"], availability: "", unique: 0
+        removeAbilities: [], availability: "", unique: 0
     },
     {
         id: 105, name: "Heavy (APCR) Shell", points: 2, type: "Ammo",
@@ -2274,7 +2274,7 @@ window.WOT_CATALOG = {
         name: "3.7-Inch Howitzer",
         points: 7,
         type: "Gun",
-        effect: "-1 Firepower. Loses Big Gun. When attacking, may Modify a Critical Hit to a Hit.",
+        effect: "-1 Firepower. Big Gun.",
         modifiers: [{ stat: "firepower", value: -1 }],
         abilities: [],
         restrictions: {
@@ -2283,7 +2283,7 @@ window.WOT_CATALOG = {
                 { type: "tank", value: "Churchill VIII" }
             ]
         },
-        removeAbilities: ["Big Gun"],
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2588,7 +2588,7 @@ window.WOT_CATALOG = {
         name: "QOF 3-Inch Howitzer Mk. I",
         points: -4,
         type: "Gun",
-        effect: "Loses Arrow Shot. High Explosive: Discard all Critical Hits before Assessing Damage.",
+        effect: "Loses Arrow Shot. High Explosive.",
         modifiers: [],
         abilities: ["High Explosive"],
         restrictions: { allOf: [{ type: "tank", value: "Crusader" }] },
