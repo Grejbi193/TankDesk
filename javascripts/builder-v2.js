@@ -2533,33 +2533,31 @@
       return restrictions || "Not specified";
     }
   
-    if (Array.isArray(restrictions)) {
-      return restrictions.join("; ") || "Not specified";
-    }
-  
     function describeRule(rule) {
       if (!rule || !rule.type) return "";
   
-      const value = rule.value ?? "";
+      const value = String(rule.value ?? "");
   
       switch (rule.type.toLowerCase()) {
         case "vehicle":
-          return value === "any" ? "Any vehicle" : `Vehicle: ${value}`;
+          return value === "any" ? "All vehicles" : value;
   
         case "tank":
-          return `Tank: ${value}`;
+        case "tankname":
+          return value;
   
         case "tanktype":
-          return `Tank type: ${value.replace(/_/g, " ")}`;
+          return value.replace(/_/g, " ");
   
         case "nation":
-          if (value === "not_russian") return "Any nation except Russian";
-          return `Nation: ${value}`;
+          return value === "not_russian"
+            ? "Any nation except Russian"
+            : value;
   
         case "ability":
           return rule.operator === "absent"
             ? `Without ${value}`
-            : `Requires ${value}`;
+            : `With ${value}`;
   
         case "stat": {
           const operators = {
@@ -2567,43 +2565,55 @@
             "<=": "at most",
             ">": "more than",
             "<": "less than",
-            "=": "exactly"
+            "=": "exactly",
+            "==": "exactly"
           };
   
-          return `${rule.stat}: ${operators[rule.operator] || rule.operator} ${value}`;
+          return `${rule.stat} ${operators[rule.operator] || rule.operator} ${value}`;
         }
   
         case "upgrade":
           return rule.category
-            ? `Requires ${value} (${rule.category})`
-            : `Requires ${value}`;
+            ? `${value} ${rule.category}`
+            : value;
   
         default:
-          return value ? `${rule.type}: ${value}` : "";
+          return value;
       }
     }
   
-    const sections = [];
-  
-    if (restrictions.allOf?.length) {
-      sections.push(
-        restrictions.allOf
-          .map(describeRule)
-          .filter(Boolean)
-          .join(" AND ")
-      );
+    function describeGroup(rules, separator) {
+      return rules
+        .map(describeRule)
+        .filter(Boolean)
+        .join(separator);
     }
   
-    if (restrictions.anyOf?.length) {
-      sections.push(
-        `(${restrictions.anyOf
-          .map(describeRule)
-          .filter(Boolean)
-          .join(" OR ")})`
-      );
+    if (Array.isArray(restrictions)) {
+      return describeGroup(restrictions, "; ") || "Not specified";
     }
   
-    return sections.filter(Boolean).join(" AND ") || "Not specified";
+    if (typeof restrictions === "object") {
+      if (restrictions.type) {
+        return describeRule(restrictions) || "Not specified";
+      }
+  
+      const parts = [];
+  
+      if (Array.isArray(restrictions.allOf)) {
+        const allOf = describeGroup(restrictions.allOf, " and ");
+        if (allOf) parts.push(allOf);
+      }
+  
+      if (Array.isArray(restrictions.anyOf)) {
+        const anyOf = describeGroup(restrictions.anyOf, "; ");
+        if (anyOf) parts.push(anyOf);
+      }
+  
+      return parts.join(" and ") || "Not specified";
+    }
+  
+    return "Not specified";
   }
   
   document.addEventListener("click", (event) => {
