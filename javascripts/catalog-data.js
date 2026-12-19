@@ -1143,7 +1143,7 @@ window.WOT_CATALOG = {
             anyOf: [
                 { type: "tankType", value: "tank_destroyer" },
                 { type: "tankType", value: "medium" },
-                { type: "tankType", value: "artillery" }
+                { type: "tankType", value: "spg" }
             ]
         },
         removeAbilities: [], availability: ["Jagdpanzer 38(T) Hetzer", "Challenger", "T26E4 Super Pershing", "Loza's M4-A2 Sherman", "Charioteer", "FV215b (183)"], unique: 0
@@ -1313,10 +1313,10 @@ window.WOT_CATALOG = {
     },
     {
         id: 26, name: "Improved Aiming", points: 4, type: "Equipment",
-        effect: "Tank destroyers, artillery: +3 Initiative during the Shooting Phase. Others: +2 Initiative during the Shooting Phase.",
+        effect: "Tank Destroyers, SPG: +3 Initiative during the Shooting Phase. Others: +2 Initiative during the Shooting Phase.",
         modifiers: [
-            { stat: "initiative", value: 3, phase: "shooting", condition: ["tank_destroyer", "artillery"] },
-            { stat: "initiative", value: 2, phase: "shooting", condition: "not_tank_destroyer_or_artillery" }
+            { stat: "initiative", value: 3, phase: "shooting", condition: ["tank_destroyer", "spg"] },
+            { stat: "initiative", value: 2, phase: "shooting", condition: "not_tank_destroyer_or_spg" }
         ],
         abilities: [],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
@@ -1844,7 +1844,7 @@ window.WOT_CATALOG = {
         effect: "+1 Initiative during the Shooting Phase. When shooting this tank may draw Line of Sight to a target from another friendly Tank.",
         modifiers: [{ stat: "initiative", value: 1, phase: "shooting" }],
         abilities: [{ id: "use_friendly_tank_line_of_sight", phase: "shooting", source: "friendly_tank" }],
-        restrictions: { allOf: [{ type: "tankType", value: "artillery" }] },
+        restrictions: { allOf: [{ type: "tankType", value: "spg" }] },
         removeAbilities: [], availability: ["Sexton II", "M7 Priest", "Hummel"], unique: 0
     },
     {
@@ -1993,7 +1993,7 @@ window.WOT_CATALOG = {
         effect: "Discard to use. Discard an uncancelled Critical Hit to apply a Stunned Critical token to the target Tank and each Tank within Close Range and Line of Sight of the target tank.",
         modifiers: [],
         abilities: [],
-        restrictions: { allOf: [{ type: "tankType", value: "artillery" }] },
+        restrictions: { allOf: [{ type: "tankType", value: "spg" }] },
         removeAbilities: [], availability: "", unique: 0
     },
     {
