@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18241e">
+  <meta name="description" content="Build and share a World of Tanks Miniatures Game platoon.">
+  <title>Tank Desk | World of Tanks Miniatures</title>
+  <link rel="stylesheet" href="stylesheets/app.css">
+  <link rel="stylesheet" href="stylesheets/builder.css">
+  <script defer src="javascripts/catalog-data.js"></script>
+  <script defer src="javascripts/builder-v2.js"></script>
+</head>
+<body>
+  <header class="topbar">
+  <a class="wordmark" href="./" aria-label="Tank Desk home"><span class="mark">TD</span><span>Tank Desk</span></a>
+  <nav class="nation-tabs" id="nation-tabs" aria-label="Nations"></nav>
+  <div class="top-actions">
+    <button class="icon-button action-label" id="import-button" type="button" title="Import JSON">Import</button>
+    <button class="icon-button action-label" id="export-button" type="button" title="Export JSON">Export</button>
+    <button class="share-button action-label" id="share-button" type="button" title="Copy share link">Share</button>
+    <input id="import-file" type="file" accept="application/json,.json" hidden>
+  </div>
+  </header>
+  <nav class="nation-tabs" id="nation-tabs" aria-label="Nations"></nav>
+  <main class="workspace">
+    <section class="builder-panel" aria-label="Platoon">
+      <div class="builder-heading">
+        <label class="name-field"><span class="sr-only">Roster name</span><input id="roster-name" maxlength="50" value="Untitled platoon" aria-label="Roster name"></label>
+        <div class="points-top"><span class="points-label">POINTS</span><strong id="total-points">0</strong><span class="points-slash">/</span><label class="limit-control"><span class="sr-only">Point target</span><input id="point-limit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="200" aria-label="Point target"></label></div>
+      </div>
+      <div class="roster-toolbar"><span class="roster-count" id="roster-count">0 tanks</span><button id="clear-button" class="text-button" type="button" title="Clear roster">Clear <span aria-hidden="true">×</span></button></div>
+      <div id="roster-list" class="roster-list" aria-live="polite"></div>
+      <div class="roster-footer"><div class="legality-row" id="legality-row" role="status"><span id="legality-text">Legality unknown</span></div><button id="copy-link-button" class="outline-button" type="button">Copy link</button></div>
+    </section>
+  </main>
+  <footer class="site-footer"><a href="privacy.html">Privacy</a></footer>
+  <dialog class="upgrade-dialog" id="card-dialog" aria-labelledby="card-dialog-title">
+    <div class="eyebrow" id="card-dialog-type">UPGRADE CARD</div>
+    <h2 id="card-dialog-title"></h2>
+    <div class="card-dialog-points" id="card-dialog-points"></div>
+    <p id="card-dialog-effect"></p>
+    <dl><dt>Equippable on</dt><dd id="card-dialog-equippable"></dd><dt>Availability</dt><dd id="card-dialog-availability"></dd></dl>
+    <button class="primary-button" id="close-card-dialog" type="button">Close</button>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
