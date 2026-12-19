@@ -1775,7 +1775,7 @@ window.WOT_CATALOG = {
         effect: "+2 Initiative during the movement phase.",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [],
-        restrictions: { allOf: [{ type: "nation", operator: "not_equals", value: "Russian" }] },
+        restrictions: { anyOf: [{ type: "nation", value: "American" }, { type: "nation", value: "British" }, { type: "nation", value: "German" }] },
         removeAbilities: [], availability: "Starter sets", unique: 0
     },
     {
@@ -1783,7 +1783,7 @@ window.WOT_CATALOG = {
         effect: "+3 Initiative during the movement phase.",
         modifiers: [{ stat: "initiative", value: 3, phase: "movement" }],
         abilities: [],
-        restrictions: { allOf: [{ type: "nation", operator: "not_equals", value: "Russian" }] },
+        restrictions: { anyOf: [{ type: "nation", value: "American" }, { type: "nation", value: "British" }, { type: "nation", value: "German" }] },
         removeAbilities: [], availability: "Starter sets", unique: 0
     },
     {
@@ -1791,7 +1791,7 @@ window.WOT_CATALOG = {
         effect: "Repair a Radio Damaged or Bailed Out critical card.",
         modifiers: [],
         abilities: [{ id: "repair_critical_card", critical: ["radio_damaged", "bailed_out"], uses: 1 }],
-        restrictions: { allOf: [{ type: "nation", value: "Russian" }] },
+        restrictions: { allOf: [{ type: "nation", value: "Soviet" }] },
         removeAbilities: [], availability: ["Starter sets", "KV-1S", "IS-2", "T-54 First Prototype"], unique: 0
     },
     {
@@ -1799,7 +1799,7 @@ window.WOT_CATALOG = {
         effect: "+2 Initiative during the movement phase.",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [],
-        restrictions: { allOf: [{ type: "nation", value: "Russian" }] },
+        restrictions: { allOf: [{ type: "nation", value: "Soviet" }] },
         removeAbilities: [], availability: ["Starter sets", "SU-100", "ISU-152", "T-62A"], unique: 0
     },
     {
