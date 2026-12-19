@@ -882,10 +882,14 @@
   }
 
   function upgradeModifiers(unit, tank) {
-    const crewCardCount = (unit.upgradeSlots || []).filter((slot) =>
-      String(slot.category || "").startsWith("crew-seat-") &&
-      (slot.cardId || slot.customName)
-    ).length;
+    const crewCardCount = (unit.upgradeSlots || []).reduce((count, slot) => {
+      if (!String(slot.category || "").startsWith("crew-seat-")) {
+        return count;
+      }
+  
+      const upgrade = slot.customName || upgradeById(slot.cardId);
+      return count + (upgrade ? 1 : 0);
+    }, 0);
   
     return selectedUpgrades(unit).flatMap((upgrade) => {
       const raw = upgrade.modifiers;
@@ -915,7 +919,6 @@
           ? rawValue.map(Number)
           : Number(rawValue);
   
-        // Scale the modifier according to the number of equipped crew cards.
         if (
           modifier.count === "crew_cards_including_this_card" &&
           Number(modifier.per) > 0 &&
@@ -924,11 +927,7 @@
           value *= Math.floor(crewCardCount / Number(modifier.per));
         }
   
-        return {
-          stat,
-          value,
-          phase
-        };
+        return { stat, value, phase };
       }).filter(Boolean);
     });
   }
