@@ -1973,7 +1973,7 @@ window.WOT_CATALOG = {
         removeAbilities: [], availability: "Sexton II", unique: 1
     },
     {
-        id: 100, name: "Snap Shot", points: 3, type: "Driver",
+        id: 100, name: "Snap Shot", points: 3, type: "Gunner",
         effect: "Snap Shot (+2 Initiative during the Shooting Phase)",
         modifiers: [{ stat: "initiative", value: 2, phase: "shooting", condition: "without_assault_gun" }],
         abilities: [],
