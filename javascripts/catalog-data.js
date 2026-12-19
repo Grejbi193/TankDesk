@@ -1102,498 +1102,341 @@ window.WOT_CATALOG = {
     
     upgrades: [
     {
-        id: 1,
-        name: "Ford GAA",
-        points: 2,
-        type: "Engine",
+        id: 1, name: "Ford GAA", points: 2, type: "Engine",
         effect: "+2 Initiative during the Movement Phase",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
-        abilities: [],
-        restrictions: "Achilles",
-        availability: "Achilles",
-        unique: 0
+        abilities: [], restrictions: { allOf: [{ type: "tank", value: "Achilles" }] },
+        removeAbilities: [], availability: "Achilles", unique: 0
     },
     {
-        id: 2,
-        name: "OQF 17-PDR AT Gun Mk V",
-        points: -6,
-        type: "Gun",
+        id: 2, name: "OQF 17-PDR AT Gun Mk V", points: -6, type: "Gun",
         effect: "-1 Firepower",
         modifiers: [{ stat: "firepower", value: -1 }],
-        abilities: [],
-        restrictions: "Achilles",
-        availability: "Achilles",
-        unique: 0
+        abilities: [], restrictions: { allOf: [{ type: "tank", value: "Achilles" }] },
+        removeAbilities: [], availability: "Achilles", unique: 0
     },
     {
-        id: 3,
-        name: "Commanders Vision System",
-        points: 6,
-        type: "Equipment",
+        id: 3, name: "Commanders Vision System", points: 6, type: "Equipment",
         effect: "When shooting at a tank in cover, before assembling the defence dice pool, roll a die. On a Hit, the defending tank does not gain the In Cover bonus for the rest of this phase.",
         modifiers: [],
         abilities: [{ id: "ignore_cover_bonus_on_hit", trigger: "before_defence_dice", success: "hit", target: "defending_tank", duration: "rest_of_phase" }],
-        restrictions: "All light tanks",
-        availability: ["Chaffee", "T-70"],
-        unique: 0
+        restrictions: { allOf: [{ type: "tankType", value: "light" }] },
+        removeAbilities: [], availability: ["Chaffee", "T-70"], unique: 0
     },
     {
-        id: 4,
-        name: "Improved Communications",
-        points: 4,
-        type: "Equipment",
+        id: 4, name: "Improved Communications", points: 4, type: "Equipment",
         effect: "+2 Initiative during the movement phase. Tanks in this platoon that have a lower base Initiative than this tank gain +2 Initiative during the shooting phase.",
-        modifiers: [
-            { stat: "initiative", value: 2, phase: "movement" }
-        ],
+        modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [{ id: "platoon_initiative_bonus", value: 2, stat: "initiative", phase: "shooting", target: "friendly_tanks", condition: "lower_base_initiative_than_owner" }],
-        restrictions: "All light tanks",
-        availability: ["Crusader", "Chaffee"],
-        unique: 0
+        restrictions: { allOf: [{ type: "tankType", value: "light" }] },
+        removeAbilities: [], availability: ["Crusader", "Chaffee"], unique: 0
     },
     {
-        id: 5,
-        name: "Improved Rotation Mechanism",
-        points: 3,
-        type: "Equipment",
+        id: 5, name: "Improved Rotation Mechanism", points: 3, type: "Equipment",
         effect: "+2 Initiative during the movement phase. +1 Initiative during the shooting phase.",
         modifiers: [
             { stat: "initiative", value: 2, phase: "movement" },
             { stat: "initiative", value: 1, phase: "shooting" }
         ],
         abilities: [],
-        restrictions: ["All tank destroyers", "all medium tanks", "all artillery"],
-        availability: ["Hetzer", "Challenger", "T26E4 Super Pershing", "Loza's Sherman", "Charioteer", "FV215b (183)"],
-        unique: 0
+        restrictions: {
+            anyOf: [
+                { type: "tankType", value: "tank_destroyer" },
+                { type: "tankType", value: "medium" },
+                { type: "tankType", value: "artillery" }
+            ]
+        },
+        removeAbilities: [], availability: ["Hetzer", "Challenger", "T26E4 Super Pershing", "Loza's Sherman", "Charioteer", "FV215b (183)"], unique: 0
     },
     {
-        id: 6,
-        name: "\"Wet\" Ammo Rack",
-        points: 1,
-        type: "Equipment",
+        id: 6, name: "\"Wet\" Ammo Rack", points: 1, type: "Equipment",
         effect: "You may equip an additional Ammo Upgrade card, Discard to cancel an Ammo Damaged Critical Card.",
         modifiers: [],
         abilities: [
             { id: "additional_upgrade_slot", slot: "ammo", value: 1 },
             { id: "cancel_critical_card", critical: "ammo_damaged", uses: 1, requires_discard: true }
         ],
-        restrictions: "All vehicles",
-        availability: ["Starter set", "M4A1 Sherman (76)"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter set", "M4A1 Sherman (76)"], unique: 0
     },
     {
-        id: 7,
-        name: "Armorer",
-        points: 1,
-        type: "Gunner",
+        id: 7, name: "Armorer", points: 1, type: "Gunner",
         effect: "+1 Firepower while the crew is affected by a Crew Stunned or Optics damaged critical card.",
         modifiers: [{ stat: "firepower", value: 1, condition: ["crew_stunned", "optics_damaged"] }],
         abilities: [],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "Pzkpfw IV Ausf. H", "Jagdtiger", "T-10"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "Pzkpfw IV Ausf. H", "Jagdtiger", "T-10"], unique: 0
     },
     {
-        id: 8,
-        name: "Automatic Fire Extinguisher",
-        points: 2,
-        type: "Consumable",
+        id: 8, name: "Automatic Fire Extinguisher", points: 2, type: "Consumable",
         effect: "Cancel an Engine Fire critical card.",
         modifiers: [],
         abilities: [{ id: "cancel_critical_card", critical: "engine_fire", uses: 1 }],
-        restrictions: "All vehicles",
-        availability: "Starter sets",
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: "Starter sets", unique: 0
     },
     {
-        id: 9,
-        name: "Battlefield Camoflage Scheme",
-        points: 2,
-        type: "Consumable",
+        id: 9, name: "Battlefield Camoflage Scheme", points: 2, type: "Consumable",
         effect: "Discard to use. +1 Survivability during the shooting phase.",
         modifiers: [],
         abilities: [],
-        restrictions: "All vehicles",
-        availability: "Paint set",
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: "Paint set", unique: 0
     },
     {
-        id: 10,
-        name: "Binocular Telescope",
-        points: 4,
-        type: "Equipment",
+        id: 10, name: "Binocular Telescope", points: 4, type: "Equipment",
         effect: "When stationary, this tank may modify a Hit into a Critical Hit when shooting at a tank that is not at Close Range.",
         modifiers: [],
         abilities: [{ id: "modify_hit_to_critical", condition: ["stationary", "target_not_at_close_range"], phase: "shooting" }],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "Jagdtiger", "Rheinmetall Skorpion", "T57 Heavy Tank"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "Jagdtiger", "Rheinmetall Skorpion", "T57 Heavy Tank"], unique: 0
     },
     {
-        id: 11,
-        name: "Call for Vengeance",
-        points: 1,
-        type: "Radio Operator",
+        id: 11, name: "Call for Vengeance", points: 1, type: "Radio Operator",
         effect: "When this tank is destroyed, all other tanks in this platoon gain +1 Initiative until the end of the next turn.",
         modifiers: [],
         abilities: [{ id: "platoon_initiative_bonus_on_destruction", stat: "initiative", value: 1, target: "other_friendly_tanks", duration: "end_of_next_turn" }],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "Cromwell", "KV-1S", "Chaffee", "Nashorn"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "Cromwell", "KV-1S", "Chaffee", "Nashorn"], unique: 0
     },
     {
-        id: 12,
-        name: "Camouflage Net",
-        points: 6,
-        type: "Equipment",
+        id: 12, name: "Camouflage Net", points: 6, type: "Equipment",
         effect: "+1 Survivability while stationary",
         modifiers: [{ stat: "survivability", value: 1, condition: "stationary" }],
         abilities: [],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "Nashorn", "Charioteer"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "Nashorn", "Charioteer"], unique: 0
     },
     {
-        id: 13,
-        name: "Coated Optics",
-        points: 3,
-        type: "Equipment",
+        id: 13, name: "Coated Optics", points: 3, type: "Equipment",
         effect: "+1 Initiative.",
         modifiers: [{ stat: "initiative", value: 1 }],
         abilities: [],
-        restrictions: "All vehicles",
-        availability: ["SU-100", "M26 Pershing", "E-100"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["SU-100", "M26 Pershing", "E-100"], unique: 0
     },
     {
-        id: 14,
-        name: "Concealment",
-        points: 6,
-        type: "Crew - Any",
+        id: 14, name: "Concealment", points: 6, type: "Crew - Any",
         effect: "+1 Survivability while in cover.",
         modifiers: [{ stat: "survivability", value: 1, condition: "in_cover" }],
         abilities: [],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "Sherman Firefly", "Hetzer", "SU-85", "Achilles", "Rheinmetall Skorpion"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "Sherman Firefly", "Hetzer", "SU-85", "Achilles", "Rheinmetall Skorpion"], unique: 0
     },
     {
-        id: 15,
-        name: "Custom Paint Job",
-        points: 2,
-        type: "Consumable",
+        id: 15, name: "Custom Paint Job", points: 2, type: "Consumable",
         effect: "Discard to use. +2 Initiative",
         modifiers: [],
         abilities: [],
-        restrictions: "All vehicles",
-        availability: "Paint set",
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: "Paint set", unique: 0
     },
     {
-        id: 16,
-        name: "Cyclone Filter",
-        points: 3,
-        type: "Equipment",
+        id: 16, name: "Cyclone Filter", points: 3, type: "Equipment",
         effect: "+1 Initiative during the movement phase. Re-roll a failed repair roll when repairing an Engine Fire critical card.",
         modifiers: [{ stat: "initiative", value: 1, phase: "movement" }],
         abilities: [{ id: "reroll_failed_repair", critical: "engine_fire" }],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "M3 Lee", "Comet", "Jagdpanzer E-100", "T-10"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "M3 Lee", "Comet", "Jagdpanzer E-100", "T-10"], unique: 0
     },
     {
-        id: 17,
-        name: "Deadeye",
-        points: 5,
-        type: "Gunner",
+        id: 17, name: "Deadeye", points: 5, type: "Gunner",
         effect: "Draw two critical cards for the first critical hit scored by this tank each turn. The shooting player chooses one of these to apply and discards the other.",
         modifiers: [],
         abilities: [{ id: "draw_two_critical_cards_choose_one", condition: "first_critical_hit_each_turn" }],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "M3 Lee", "Pz.Kpfw III Ausf. J", "T-54", "E-100", "Tortoise", "M103"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "M3 Lee", "Pz.Kpfw III Ausf. J", "T-54", "E-100", "Tortoise", "M103"], unique: 0
     },
     {
-        id: 18,
-        name: "Designated Target",
-        points: 5,
-        type: "Gunner",
+        id: 18, name: "Designated Target", points: 5, type: "Gunner",
         effect: "When shooting, the defending tank does not gain the In Cover bonus if it has already shot in this phase or has a movement token.",
         modifiers: [],
         abilities: [{ id: "ignore_cover_bonus", phase: "shooting", target: "defending_tank", condition: ["target_has_shot_this_phase", "target_has_movement_token"] }],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "T-34", "T26E4 Super Pershing"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "T-34", "T26E4 Super Pershing"], unique: 0
     },
     {
-        id: 19,
-        name: "Eagle Eye",
-        points: 5,
-        type: "Commander",
+        id: 19, name: "Eagle Eye", points: 5, type: "Commander",
         effect: "When shooting, this tank may roll 1 less attack die, then modify a Hit to a Critical Hit",
         modifiers: [],
         abilities: [{ id: "modify_hit_to_critical", phase: "shooting", cost: { stat: "attack_dice", value: -1 } }],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "StuG III", "ISU-152", "M4A3E8", "Sexton II", "E-100"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "StuG III", "ISU-152", "M4A3E8", "Sexton II", "E-100"], unique: 0
     },
     {
-        id: 20,
-        name: "Enhanced Gun Laying Drive",
-        points: 2,
-        type: "Equipment",
+        id: 20, name: "Enhanced Gun Laying Drive", points: 2, type: "Equipment",
         effect: "While stationary or have a Movement 1 token, this tank gains +2 Initiative during the shooting phase.",
         modifiers: [{ stat: "initiative", value: 2, phase: "shooting", condition: ["stationary", "movement_token_1"] }],
         abilities: [],
-        restrictions: "All vehicles",
-        availability: "Starter sets",
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: "Starter sets", unique: 0
     },
     {
-        id: 21,
-        name: "Enhanced Suspension",
-        points: 2,
-        type: "Equipment",
+        id: 21, name: "Enhanced Suspension", points: 2, type: "Equipment",
         effect: "+1 Initiative during the movement phase.",
         modifiers: [{ stat: "initiative", value: 1, phase: "movement" }],
         abilities: [],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "T-34", "Panther", "Jagdpanzer E-100"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "T-34", "Panther", "Jagdpanzer E-100"], unique: 0
     },
     {
-        id: 22,
-        name: "Factory Fresh Paint Job",
-        points: 1,
-        type: "Consumable",
+        id: 22, name: "Factory Fresh Paint Job", points: 1, type: "Consumable",
         effect: "Discard to use. +1 Initiative",
         modifiers: [],
         abilities: [],
-        restrictions: "All vehicles",
-        availability: "Paint set",
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: "Paint set", unique: 0
     },
     {
-        id: 23,
-        name: "Fill Tanks with CO2",
-        points: 1,
-        type: "Equipment",
+        id: 23, name: "Fill Tanks with CO2", points: 1, type: "Equipment",
         effect: "Discard to use. Cancel a Lucky Hit critical card.",
         modifiers: [],
         abilities: [{ id: "cancel_critical_card", critical: "lucky_hit", uses: 1, requires_discard: true }],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "Valentine", "M26 Pershing", "T-54"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "Valentine", "M26 Pershing", "T-54"], unique: 0
     },
     {
-        id: 24,
-        name: "Firefighting",
-        points: 1,
-        type: "Crew - Any",
+        id: 24, name: "Firefighting", points: 1, type: "Crew - Any",
         effect: "Re-roll a failed repair roll when repairing an Engine Fire critical card.",
         modifiers: [],
         abilities: [{ id: "reroll_failed_repair", critical: "engine_fire" }],
-        restrictions: "All vehicles",
-        availability: "Starter sets",
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: "Starter sets", unique: 0
     },
     {
-        id: 25,
-        name: "Gun Rammer",
-        points: 2,
-        type: "Equipment",
+        id: 25, name: "Gun Rammer", points: 2, type: "Equipment",
         effect: "+1 Initiative during the shooting phase.",
         modifiers: [{ stat: "initiative", value: 1, phase: "shooting" }],
         abilities: [],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "Nashorn", "FV215b (183)"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "Nashorn", "FV215b (183)"], unique: 0
     },
     {
-        id: 26,
-        name: "Improved Aiming",
-        points: 4,
-        type: "Equipment",
+        id: 26, name: "Improved Aiming", points: 4, type: "Equipment",
         effect: "Tank destroyers, artillery: +3 Initiative during the shooting phase. Others: +2 Initiative during the shooting phase.",
         modifiers: [
             { stat: "initiative", value: 3, phase: "shooting", condition: ["tank_destroyer", "artillery"] },
             { stat: "initiative", value: 2, phase: "shooting", condition: "not_tank_destroyer_or_artillery" }
         ],
         abilities: [],
-        restrictions: "All vehicles",
-        availability: ["SU-85", "Jagdtiger", "M18 Hellcat", "Achilles", "Rheinmetall Skorpion"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["SU-85", "Jagdtiger", "M18 Hellcat", "Achilles", "Rheinmetall Skorpion"], unique: 0
     },
     {
-        id: 27,
-        name: "Improved Engine",
-        points: 2,
-        type: "Engine",
+        id: 27, name: "Improved Engine", points: 2, type: "Engine",
         effect: "+1 Initiative during the movement phase.",
         modifiers: [{ stat: "initiative", value: 1, phase: "movement" }],
         abilities: [],
-        restrictions: "All vehicles",
-        availability: "Starter sets",
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: "Starter sets", unique: 0
     },
     {
-        id: 28,
-        name: "Improved Gun",
-        points: 2,
-        type: "Gun",
+        id: 28, name: "Improved Gun", points: 2, type: "Gun",
         effect: "+1 Initiative during the Shooting phase.",
         modifiers: [{ stat: "initiative", value: 1, phase: "shooting" }],
         abilities: [],
-        restrictions: "All vehicles",
-        availability: "Starter sets",
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: "Starter sets", unique: 0
     },
     {
-        id: 29,
-        name: "Improved Hardening",
-        points: 4,
-        type: "Equipment",
+        id: 29, name: "Improved Hardening", points: 4, type: "Equipment",
         effect: "+1 hit point (counts as red). Re-roll a failed repair roll when repairing a track destroyed critical card. Heavy tanks only: +1 Initiative during the movement phase.",
         modifiers: [
-            { stat: "hit_points", value: [1, 0, 0, 0]},
+            { stat: "hit_points", value: [1, 0, 0, 0] },
             { stat: "initiative", value: 1, phase: "movement", condition: "heavy_tank" }
         ],
         abilities: [{ id: "reroll_failed_repair", critical: "track_destroyed" }],
-        restrictions: "All vehicles",
-        availability: ["Tiger II", "Churchill I", "IS-3", "M103", "Conqueror"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Tiger II", "Churchill I", "IS-3", "M103", "Conqueror"], unique: 0
     },
     {
-        id: 30,
-        name: "Improved Radio",
-        points: 4,
-        type: "Radio",
+        id: 30, name: "Improved Radio", points: 4, type: "Radio",
         effect: "At the start of the shooting phase, this tank may swap its base Initiative with another friendly tank unil the end of the phase.",
         modifiers: [],
         abilities: [{ id: "swap_base_initiative", trigger: "start_of_shooting_phase", target: "friendly_tank", duration: "end_of_phase" }],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "Comet"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "Comet"], unique: 0
     },
     {
-        id: 31,
-        name: "Improved Suspension",
-        points: 2,
-        type: "Suspension",
+        id: 31, name: "Improved Suspension", points: 2, type: "Suspension",
         effect: "+1 Initiative during the movement phase.",
         modifiers: [{ stat: "initiative", value: 1, phase: "movement" }],
         abilities: [],
-        restrictions: "All vehicles",
-        availability: "Starter sets",
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: "Starter sets", unique: 0
     },
     {
-        id: 32,
-        name: "Improved Ventilation",
-        points: 2,
-        type: "Equipment",
+        id: 32, name: "Improved Ventilation", points: 2, type: "Equipment",
         effect: "Re-roll a failed repair roll when repairing Radio Damaged or Bailed Out critical cards.",
         modifiers: [],
         abilities: [{ id: "reroll_failed_repair", critical: ["radio_damaged", "bailed_out"] }],
-        restrictions: "All vehicles",
-        availability: "Starter sets",
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: "Starter sets", unique: 0
     },
     {
-        id: 33,
-        name: "Intuition",
-        points: 5,
-        type: "Loader",
+        id: 33, name: "Intuition", points: 5, type: "Loader",
         effect: "At the beginning of teh shooting phase, discard an ammo upgrade card to gain +6 Initiative for the phase.",
         modifiers: [{ stat: "initiative", value: 6, phase: "shooting", condition: "discard_ammo_upgrade" }],
         abilities: [],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "SU-100", "Tortoise", "M48A5 Patton"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "SU-100", "Tortoise", "M48A5 Patton"], unique: 0
     },
     {
-        id: 34,
-        name: "Jack of All Trades",
-        points: 4,
-        type: "Driver",
+        id: 34, name: "Jack of All Trades", points: 4, type: "Driver",
         effect: "At the start of each turn, choose one of the following: +2 Initiative during the shooting phase, +2 Initiative during the movement phase",
         modifiers: [],
         abilities: [{ id: "choose_modifier_each_turn", options: [
             { stat: "initiative", value: 2, phase: "shooting" },
             { stat: "initiative", value: 2, phase: "movement" }
         ] }],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "PzKpfw IV Ausf. H", "Comet", "Rheinmetall Skorpion", "T57 Heavy Tank"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "PzKpfw IV Ausf. H", "Comet", "Rheinmetall Skorpion", "T57 Heavy Tank"], unique: 0
     },
     {
-        id: 35,
-        name: "Large First Aid Kit",
-        points: 2,
-        type: "Consumable",
+        id: 35, name: "Large First Aid Kit", points: 2, type: "Consumable",
         effect: "Cancel a Crew Injured critical card.",
         modifiers: [],
         abilities: [{ id: "cancel_critical_card", critical: "crew_injured", uses: 1 }],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "Loza's Sherman", "Leopard 1"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "Loza's Sherman", "Leopard 1"], unique: 0
     },
     {
-        id: 36,
-        name: "Large Repair Kit",
-        points: 2,
-        type: "Consumable",
+        id: 36, name: "Large Repair Kit", points: 2, type: "Consumable",
         effect: "Repair an Engine Damaged, Jammed Turret, Track Destroyed, or Optics Damaged critical card.",
         modifiers: [],
         abilities: [{ id: "repair_critical_card", critical: ["engine_damaged", "jammed_turret", "track_destroyed", "optics_damaged"], uses: 1 }],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "M4A1 Sherman", "T-54 First Prototype"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "M4A1 Sherman", "T-54 First Prototype"], unique: 0
     },
     {
-        id: 37,
-        name: "Low Noise System",
-        points: 4,
-        type: "Equipment",
+        id: 37, name: "Low Noise System", points: 4, type: "Equipment",
         effect: "When defending, before assembling a defence dice pool, roll a die. On a Critical Hit, this tank gains +1 Survivability. Light Tanks: On a Critical Hit or Hit, this tank gains +1 Survivability.",
         modifiers: [],
         abilities: [
             { id: "defensive_survivability_roll", trigger: "before_defence_dice", success: ["critical_hit"], modifier: { stat: "survivability", value: 1 }, condition: "not_light_tank" },
             { id: "defensive_survivability_roll", trigger: "before_defence_dice", success: ["critical_hit", "hit"], modifier: { stat: "survivability", value: 1 }, condition: "light_tank" }
         ],
-        restrictions: "All vehicles",
-        availability: ["Crusader", "Chaffee", "T-70"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Crusader", "Chaffee", "T-70"], unique: 0
     },
     {
-        id: 38,
-        name: "Manual Fire Extinguisher",
-        points: 1,
-        type: "Consumable",
+        id: 38, name: "Manual Fire Extinguisher", points: 1, type: "Consumable",
         effect: "Re-roll a failed repair roll when repairing an Engine Fire critical card.",
         modifiers: [],
         abilities: [{ id: "reroll_failed_repair", critical: "engine_fire" }],
-        restrictions: "All vehicles",
-        availability: "Starter sets",
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: "Starter sets", unique: 0
     },
     {
-        id: 39,
-        name: "Mentor",
-        points: 4,
-        type: "Commander",
+        id: 39, name: "Mentor", points: 4, type: "Commander",
         effect: "+2 Initiative during the movement phase for every 2 Crew Cards, including this crew card, attached to this tank.",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement", per: 2, count: "crew_cards_including_this_card" }],
         abilities: [],
-        restrictions: "All vehicles",
-        availability: ["Tiger I", "T26E4 Super Pershing", "M48A5 Patton"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Tiger I", "T26E4 Super Pershing", "M48A5 Patton"], unique: 0
     },
     {
-        id: 40,
-        name: "Modified Configuration",
-        points: 4,
-        type: "Equipment",
+        id: 40, name: "Modified Configuration", points: 4, type: "Equipment",
         effect: "This tank may attempt to repair an additional critical card during the repair damage step. Discard to cancel an ammo damaged, engine damaged, or engine fire critical card. Heavy tanks only: Re-roll a failed repair card.",
         modifiers: [],
         abilities: [
@@ -1601,861 +1444,614 @@ window.WOT_CATALOG = {
             { id: "cancel_critical_card", critical: ["ammo_damaged", "engine_damaged", "engine_fire"], uses: 1, requires_discard: true },
             { id: "reroll_failed_repair", condition: "heavy_tank" }
         ],
-        restrictions: "All vehicles",
-        availability: ["Tiger II", "T29", "IS-7", "Conqueror", "T57 Heavy Tank"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Tiger II", "T29", "IS-7", "Conqueror", "T57 Heavy Tank"], unique: 0
     },
     {
-        id: 41,
-        name: "Off-Road Driving",
-        points: 3,
-        type: "Driver",
+        id: 41, name: "Off-Road Driving", points: 3, type: "Driver",
         effect: "+2 Initiative during the movement phase.",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "Tiger I", "Churchill VII", "IS-7", "Jagdpanzer E-100"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "Tiger I", "Churchill VII", "IS-7", "Jagdpanzer E-100"], unique: 0
     },
     {
-        id: 42,
-        name: "Preventative Maintenance",
-        points: 5,
-        type: "Driver",
+        id: 42, name: "Preventative Maintenance", points: 5, type: "Driver",
         effect: "When defending, this tank may modify a Hit to a Critical Hit",
         modifiers: [],
         abilities: [{ id: "modify_defensive_hit_to_critical", trigger: "defending" }],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "T-34", "Pzkpfw III Ausf. J", "Comet", "T-62A", "M48A5 Patton"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "T-34", "Pzkpfw III Ausf. J", "Comet", "T-62A", "M48A5 Patton"], unique: 0
     },
     {
-        id: 43,
-        name: "Recon",
-        points: 3,
-        type: "Commander",
+        id: 43, name: "Recon", points: 3, type: "Commander",
         effect: "+1 Initiative during the movement phase. At the start of the game, immediately after deployment, this tank may make up to two moves.",
         modifiers: [{ stat: "initiative", value: 1, phase: "movement" }],
         abilities: [{ id: "additional_moves_after_deployment", value: 2, trigger: "after_deployment" }],
-        restrictions: "All vehicles",
-        availability: "Starter sets",
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: "Starter sets", unique: 0
     },
     {
-        id: 44,
-        name: "Relaying",
-        points: 6,
-        type: "Radio Operator",
+        id: 44, name: "Relaying", points: 6, type: "Radio Operator",
         effect: "At the start of the shooting phase, choose another tank to gain this tank's base Initiative until the end of the phase.",
         modifiers: [],
         abilities: [{ id: "grant_base_initiative", trigger: "start_of_shooting_phase", target: "friendly_tank", source: "owner_base_initiative", duration: "end_of_phase" }],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "M4A1 Sherman", "Panther", "Loza's Sherman"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "M4A1 Sherman", "Panther", "Loza's Sherman"], unique: 0
     },
     {
-        id: 45,
-        name: "Repair",
-        points: 1,
-        type: "Crew - Any",
+        id: 45, name: "Repair", points: 1, type: "Crew - Any",
         effect: "This tank may attempt to repair an additional critical card each turn.",
         modifiers: [],
         abilities: [{ id: "additional_critical_repair", value: 1 }],
-        restrictions: "All vehicles",
-        availability: "Starter sets",
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: "Starter sets", unique: 0
     },
     {
-        id: 46,
-        name: "RNG Strikes Again",
-        points: 8,
-        type: "Consumable",
+        id: 46, name: "RNG Strikes Again", points: 8, type: "Consumable",
         effect: "Re-roll any Advantage roll or attack, defence, or repair roll on any friendly tank.",
         modifiers: [],
         abilities: [{ id: "reroll_friendly_tank_roll", rolls: ["advantage", "attack", "defence", "repair"], target: "any_friendly_tank", uses: 1 }],
-        restrictions: "All vehicles",
-        availability: "Gaming Dice & Tokens Set",
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: "Gaming Dice & Tokens Set", unique: 0
     },
     {
-        id: 47,
-        name: "Safe Stowage",
-        points: 2,
-        type: "Loader",
+        id: 47, name: "Safe Stowage", points: 2, type: "Loader",
         effect: "+1 Initiative during the shooting phase. Discard to cancel an Ammo Damaged critical card.",
         modifiers: [{ stat: "initiative", value: 1, phase: "shooting" }],
         abilities: [{ id: "cancel_critical_card", critical: "ammo_damaged", uses: 1, requires_discard: true }],
-        restrictions: "All vehicles",
-        availability: "Starter sets",
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: "Starter sets", unique: 0
     },
     {
-        id: 48,
-        name: "Signal Boosting",
-        points: 3,
-        type: "Radio Operator",
+        id: 48, name: "Signal Boosting", points: 3, type: "Radio Operator",
         effect: "Tanks in this platoon that have a lower base Initiative than this tank gain +1 Initiative during the shooting phase.",
         modifiers: [],
         abilities: [{ id: "platoon_initiative_bonus", stat: "initiative", value: 1, phase: "shooting", target: "friendly_tanks", condition: "lower_base_initiative_than_owner" }],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "M10 Wolverine", "T-62A"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "M10 Wolverine", "T-62A"], unique: 0
     },
     {
-        id: 49,
-        name: "Situational Awareness",
-        points: 5,
-        type: "Radio Operator",
+        id: 49, name: "Situational Awareness", points: 5, type: "Radio Operator",
         effect: "+2 Initiative",
         modifiers: [{ stat: "initiative", value: 2 }],
         abilities: [],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "ISU-152", "IS-7", "Jagdpanzer E-100", "FV215b (183)"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "ISU-152", "IS-7", "Jagdpanzer E-100", "FV215b (183)"], unique: 0
     },
     {
-        id: 50,
-        name: "Sixth Sense",
-        points: 6,
-        type: "Commander",
+        id: 50, name: "Sixth Sense", points: 6, type: "Commander",
         effect: "At the start of the shooting phase, roll a die. On a Hit or Critical Hit this tank may make a single move. This move does not increase its movement token.",
         modifiers: [],
         abilities: [{ id: "move_on_roll", trigger: "start_of_shooting_phase", success: ["hit", "critical_hit"], moves: 1, movement_token_change: 0 }],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "Valentine", "IS-2", "M4A1 Sherman (76)", "T95"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "Valentine", "IS-2", "M4A1 Sherman (76)", "T95"], unique: 0
     },
     {
-        id: 51,
-        name: "Small First Aid Kit",
-        points: 1,
-        type: "Consumable",
+        id: 51, name: "Small First Aid Kit", points: 1, type: "Consumable",
         effect: "Roll a dice, on a Hit or Critical Hit cancel a Crew Injured critical card.",
         modifiers: [],
         abilities: [{ id: "cancel_critical_card_on_roll", critical: "crew_injured", success: ["hit", "critical_hit"], uses: 1 }],
-        restrictions: "All vehicles",
-        availability: "Starter sets",
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: "Starter sets", unique: 0
     },
     {
-        id: 52,
-        name: "Small Repair Kit",
-        points: 1,
-        type: "Consumable",
+        id: 52, name: "Small Repair Kit", points: 1, type: "Consumable",
         effect: "Re-roll a failed Repair roll when repairing an Engine Damaged, Jammed Turret, Track Destroyed, or Optics Damaged critical card.",
         modifiers: [],
         abilities: [{ id: "reroll_failed_repair", critical: ["engine_damaged", "jammed_turret", "track_destroyed", "optics_damaged"] }],
-        restrictions: "All vehicles",
-        availability: "Starter sets",
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: "Starter sets", unique: 0
     },
     {
-        id: 53,
-        name: "Smooth Ride",
-        points: 8,
-        type: "Driver",
+        id: 53, name: "Smooth Ride", points: 8, type: "Driver",
         effect: "When shooting, treat this tank's movement as one less when calculating its target's defence dice.",
         modifiers: [],
         abilities: [{ id: "reduce_movement_for_target_defence", value: 1, phase: "shooting", target: "defending_tank" }],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "KV-1S", "M26 Pershing", "Challenger", "T26E4 Super Pershing", "Loza's Sherman", "Leopard 1"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "KV-1S", "M26 Pershing", "Challenger", "T26E4 Super Pershing", "Loza's Sherman", "Leopard 1"], unique: 0
     },
     {
-        id: 54,
-        name: "Sound Detection",
-        points: 3,
-        type: "Commander",
+        id: 54, name: "Sound Detection", points: 3, type: "Commander",
         effect: "+1 Survivability when Defending against an SPG",
         modifiers: [{ stat: "survivability", value: 1, condition: "defending_against_spg" }],
         abilities: [],
-        restrictions: "All vehicles",
-        availability: ["Archer", "Leopard 1"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Archer", "Leopard 1"], unique: 0
     },
     {
-        id: 55,
-        name: "Spall Liner",
-        points: 5,
-        type: "Equipment",
+        id: 55, name: "Spall Liner", points: 5, type: "Equipment",
         effect: "When defending, this tank may modify a Hit to a Critical Hit",
         modifiers: [],
         abilities: [{ id: "modify_defensive_hit_to_critical", trigger: "defending" }],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "IS-2", "FV215b (183)"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "IS-2", "FV215b (183)"], unique: 0
     },
     {
-        id: 56,
-        name: "Toolbox",
-        points: 1,
-        type: "Equipment",
+        id: 56, name: "Toolbox", points: 1, type: "Equipment",
         effect: "When stationary this tank may attempt to repair an additional critical card during the repair damage step.",
         modifiers: [],
         abilities: [{ id: "additional_critical_repair", value: 1, condition: "stationary" }],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "T-10"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "T-10"], unique: 0
     },
     {
-        id: 57,
-        name: "Turbocharger",
-        points: 4,
-        type: "Equipment",
+        id: 57, name: "Turbocharger", points: 4, type: "Equipment",
         effect: "Medium tanks: +3 Initiative during the movement phase. All others: +2 Initiative during the movement phase.",
         modifiers: [
             { stat: "initiative", value: 3, phase: "movement", condition: "medium_tank" },
             { stat: "initiative", value: 2, phase: "movement", condition: "not_medium_tank" }
         ],
         abilities: [],
-        restrictions: "All vehicles",
-        availability: ["T-34-85", "M4A3E8", "T-54", "M4A3E2", "Centurion Mk. I", "Leopard 1"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["T-34-85", "M4A3E8", "T-54", "M4A3E2", "Centurion Mk. I", "Leopard 1"], unique: 0
     },
     {
-        id: 58,
-        name: "Vertical Stabilizer",
-        points: 4,
-        type: "Equipment",
+        id: 58, name: "Vertical Stabilizer", points: 4, type: "Equipment",
         effect: "When stationary or while you have a Movement 1 token, you may re-roll one attack die.",
         modifiers: [],
         abilities: [{ id: "reroll_attack_die", value: 1, condition: ["stationary", "movement_token_1"] }],
-        restrictions: "All vehicles",
-        availability: ["Starter sets", "Cromwell", "M4A1 Sherman (76)", "Panther", "Maus", "IS-7", "T-54 First Prototype"],
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: ["Starter sets", "Cromwell", "M4A1 Sherman (76)", "Panther", "Maus", "IS-7", "T-54 First Prototype"], unique: 0
     },
     {
-        id: 59,
-        name: "Edwin Crane",
-        points: 9,
-        type: "Commander",
+        id: 59, name: "Edwin Crane", points: 9, type: "Commander",
         effect: "Mentor (+2 Initiative in the movement phase for every two crew cards attached to this tank), Eagle Eye (when shooting, this tank may roll 1 less attack die, then modify a Hit to a Critical Hit)",
-        modifiers: [
-            { stat: "initiative", value: 2, phase: "movement", per: 2, count: "crew_cards_including_this_card" }
-        ],
+        modifiers: [{ stat: "initiative", value: 2, phase: "movement", per: 2, count: "crew_cards_including_this_card" }],
         abilities: [{ id: "modify_hit_to_critical", phase: "shooting", cost: { stat: "attack_dice", value: -1 } }],
-        restrictions: "American",
-        availability: ["Starter sets", "M26 Pershing", "SU-76M/SU-122A"],
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "American" }] },
+        removeAbilities: [], availability: ["Starter sets", "M26 Pershing", "SU-76M/SU-122A"], unique: 1
     },
     {
-        id: 60,
-        name: "Nathaniel Campbell",
-        points: 6,
-        type: "Commander",
+        id: 60, name: "Nathaniel Campbell", points: 6, type: "Commander",
         effect: "Brothers in Arms - Commander (+2 initiative during the Movement phase for every two Brothers in Arms Crew Cards attached to this tank), Eagle Eye (when Shooting, this tank my roll -1 die, then modify a hit to a critical hit), Sixth Sense (At the start of the shooting phase, roll a die. On a Hit or Critical Hit this tank may make a single move. This move does not increase its movement token)",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement", per: 2, count: "brothers_in_arms_crew_cards" }],
         abilities: [
             { id: "modify_hit_to_critical", phase: "shooting", cost: { stat: "attack_dice", value: -1 } },
             { id: "move_on_roll", trigger: "start_of_shooting_phase", success: ["hit", "critical_hit"], moves: 1, movement_token_change: 0 }
         ],
-        restrictions: "American",
-        availability: "M3 Lee",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "American" }] },
+        removeAbilities: [], availability: "M3 Lee", unique: 1
     },
     {
-        id: 61,
-        name: "Norma Burton",
-        points: 9,
-        type: "Commander",
+        id: 61, name: "Norma Burton", points: 9, type: "Commander",
         effect: "Concealment (+1 Survivability while In Cover), Sound Detection (+1 Survivability when Defending against an SPG)",
         modifiers: [
             { stat: "survivability", value: 1, condition: "in_cover" },
             { stat: "survivability", value: 1, condition: "defending_against_spg" }
         ],
         abilities: [],
-        restrictions: "American",
-        availability: "T29",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "American" }] },
+        removeAbilities: [], availability: "T29", unique: 1
     },
     {
-        id: 62,
-        name: "Dorothy Palmer",
-        points: 6,
-        type: "Driver",
+        id: 62, name: "Dorothy Palmer", points: 6, type: "Driver",
         effect: "Preventative Maintenance (When Defending, this Tank may Modify a hit to a crit), Repair (This tank may attempt to Repair an additional Critical Card each turn.)",
         modifiers: [],
         abilities: [
             { id: "modify_defensive_hit_to_critical", trigger: "defending" },
             { id: "additional_critical_repair", value: 1 }
         ],
-        restrictions: "American",
-        availability: "T95",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "American" }] },
+        removeAbilities: [], availability: "T95", unique: 1
     },
     {
-        id: 63,
-        name: "Hamlin Ashing",
-        points: 12,
-        type: "Driver",
+        id: 63, name: "Hamlin Ashing", points: 12, type: "Driver",
         effect: "Off-Road Driving (+2 Initiative during the movemenet phase), Smooth Ride (while shooting, treat this tank's movement token as one less when calculating its target's defence dice)",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [{ id: "reduce_movement_for_target_defence", value: 1, phase: "shooting", target: "defending_tank" }],
-        restrictions: "American",
-        availability: "Chaffee",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "American" }] },
+        removeAbilities: [], availability: "Chaffee", unique: 1
     },
     {
-        id: 64,
-        name: "Michael Hanneman",
-        points: 8,
-        type: "Driver",
+        id: 64, name: "Michael Hanneman", points: 8, type: "Driver",
         effect: "Off-Road Driving (+2 Initiative during the movement phase), Preventative Maintenance (When defending, this tank may modify a Hit to a Critical Hit)",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [{ id: "modify_defensive_hit_to_critical", trigger: "defending" }],
-        restrictions: "American",
-        availability: "M4A1 Sherman",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "American" }] },
+        removeAbilities: [], availability: "M4A1 Sherman", unique: 1
     },
     {
-        id: 65,
-        name: "Connor Rycroft",
-        points: 11,
-        type: "Gunner",
+        id: 65, name: "Connor Rycroft", points: 11, type: "Gunner",
         effect: "Designated Target (When shooting, the defending tank does not gain the In Cover bonus if it has already shot in this phase or has a movemenet token), Deadeye (Draw two critical cards for the first critical hit scored by this tank each turn. The shooting player choses one of these to apply and discards the other).",
         modifiers: [],
         abilities: [
             { id: "ignore_cover_bonus", phase: "shooting", target: "defending_tank", condition: ["target_has_shot_this_phase", "target_has_movement_token"] },
             { id: "draw_two_critical_cards_choose_one", condition: "first_critical_hit_each_turn" }
         ],
-        restrictions: "American",
-        availability: "M10 Wolverine",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "American" }] },
+        removeAbilities: [], availability: "M10 Wolverine", unique: 1
     },
     {
-        id: 66,
-        name: "Roberta Jackson",
-        points: 4,
-        type: "Gunner",
+        id: 66, name: "Roberta Jackson", points: 4, type: "Gunner",
         effect: "Snap Shot (Tank without Assault Gun, +2 initiative during the shooting phase), Repair (This Tank may attempt to Repair an additional Critical Card each turn.)",
         modifiers: [{ stat: "initiative", value: 2, phase: "shooting", condition: "without_assault_gun" }],
         abilities: [{ id: "additional_critical_repair", value: 1 }],
-        restrictions: "American",
-        availability: "M48A5 Patton",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "American" }] },
+        removeAbilities: [], availability: "M48A5 Patton", unique: 1
     },
     {
-        id: 67,
-        name: "Tony Meacham",
-        points: 8,
-        type: "Gunner",
+        id: 67, name: "Tony Meacham", points: 8, type: "Gunner",
         effect: "Snap Shot (+2 Initiative during the Shooting Phase), Concealment (+1 Survivability while in Cover)",
         modifiers: [
             { stat: "initiative", value: 2, phase: "shooting", condition: "without_assault_gun" },
             { stat: "survivability", value: 1, condition: "in_cover" }
         ],
         abilities: [],
-        restrictions: "American",
-        availability: "M4A3E2 Sherman \"Jumbo\"",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "American" }] },
+        removeAbilities: [], availability: "M4A3E2 Sherman \"Jumbo\"", unique: 1
     },
     {
-        id: 68,
-        name: "Bonnie Milford",
-        points: 7,
-        type: "Loader",
+        id: 68, name: "Bonnie Milford", points: 7, type: "Loader",
         effect: "Adrenaline Rush (+1 firepower while in-the-red), Concealment (+1 survivability while In Cover)",
         modifiers: [
             { stat: "firepower", value: 1, condition: "in_the_red" },
             { stat: "survivability", value: 1, condition: "in_cover" }
         ],
         abilities: [],
-        restrictions: "American",
-        availability: "M103",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "American" }] },
+        removeAbilities: [], availability: "M103", unique: 1
     },
     {
-        id: 69,
-        name: "Logan MacCathy",
-        points: 8,
-        type: "Loader",
+        id: 69, name: "Logan MacCathy", points: 8, type: "Loader",
         effect: "Safe Stowage (+1 Initiative during the Shooting Phase, Discard to cancel an Ammo Damaged Critical Card.), Intuition (At the beginning of the Shooting Phase, discard an Ammo upgrade card to gain +6 Initiative for the Phase.)",
         modifiers: [
             { stat: "initiative", value: 1, phase: "shooting" },
             { stat: "initiative", value: 6, phase: "shooting", condition: "discard_ammo_upgrade" }
         ],
         abilities: [{ id: "cancel_critical_card", critical: "ammo_damaged", uses: 1, requires_discard: true }],
-        restrictions: "American",
-        availability: "M4A1 Sherman (76)",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "American" }] },
+        removeAbilities: [], availability: "M4A1 Sherman (76)", unique: 1
     },
     {
-        id: 70,
-        name: "Luke Gomez",
-        points: 2,
-        type: "Loader",
+        id: 70, name: "Luke Gomez", points: 2, type: "Loader",
         effect: "Safe Stowage (+1 Initiative during the shooting phase. Discard to cancel an Ammo Damaged critical card), Repair (This tank may attempt to repair an additional critical card each turn).",
         modifiers: [{ stat: "initiative", value: 1, phase: "shooting" }],
         abilities: [
             { id: "cancel_critical_card", critical: "ammo_damaged", uses: 1, requires_discard: true },
             { id: "additional_critical_repair", value: 1 }
         ],
-        restrictions: "American",
-        availability: "T57 Heavy Tank",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "American" }] },
+        removeAbilities: [], availability: "T57 Heavy Tank", unique: 1
     },
     {
-        id: 71,
-        name: "Quinn Kennell",
-        points: 2,
-        type: "Gunner",
+        id: 71, name: "Quinn Kennell", points: 2, type: "Gunner",
         effect: "Armorer (+1 Firepower while this Tank is affected by a Crew Stunned or Optics Damaged Critical Card), Repair (This Tank may attempt to Repair an additional Critical Card each turn.)",
         modifiers: [{ stat: "firepower", value: 1, condition: ["crew_stunned", "optics_damaged"] }],
         abilities: [{ id: "additional_critical_repair", value: 1 }],
-        restrictions: "American",
-        availability: "M4A3E8",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "American" }] },
+        removeAbilities: [], availability: "M4A3E8", unique: 1
     },
     {
-        id: 72,
-        name: "Seth Douglas",
-        points: 2,
-        type: "Loader",
+        id: 72, name: "Seth Douglas", points: 2, type: "Loader",
         effect: "Adrenaline Rush (+1 Firepower while in-the-red), Firefighting (Re-roll a failed Repair roll when Repairing an Engine Fire Critical Card)",
         modifiers: [{ stat: "firepower", value: 1, condition: "in_the_red" }],
         abilities: [{ id: "reroll_failed_repair", critical: "engine_fire" }],
-        restrictions: "American",
-        availability: "T26E4 Super Pershing",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "American" }] },
+        removeAbilities: [], availability: "T26E4 Super Pershing", unique: 1
     },
     {
-        id: 73,
-        name: "Andrew Hetfield",
-        points: 5,
-        type: "Radio Operator",
+        id: 73, name: "Andrew Hetfield", points: 5, type: "Radio Operator",
         effect: "Situational Awareness (+2 Initiative), Firefighting (Re-roll a failed repair roll when repairing an Engine Fire critical card)",
         modifiers: [{ stat: "initiative", value: 2 }],
         abilities: [{ id: "reroll_failed_repair", critical: "engine_fire" }],
-        restrictions: "American",
-        availability: "M7 Priest",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "American" }] },
+        removeAbilities: [], availability: "M7 Priest", unique: 1
     },
     {
-        id: 74,
-        name: "Miles O'Connell",
-        points: 6,
-        type: "Radio Operator",
+        id: 74, name: "Miles O'Connell", points: 6, type: "Radio Operator",
         effect: "Situational Awareness (+2 Initiative), Call for Vengeance (When this tank is destroyed, all other tanks in this platoon gain +1 Initiative until the end of the next turn)",
         modifiers: [{ stat: "initiative", value: 2 }],
         abilities: [{ id: "platoon_initiative_bonus_on_destruction", stat: "initiative", value: 1, target: "other_friendly_tanks", duration: "end_of_next_turn" }],
-        restrictions: "American",
-        availability: "M26 Pershing",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "American" }] },
+        removeAbilities: [], availability: "M26 Pershing", unique: 1
     },
     {
-        id: 75,
-        name: "Case of Cola",
-        points: 1,
-        type: "Consumable",
+        id: 75, name: "Case of Cola", points: 1, type: "Consumable",
         effect: "Repair a Radio Damaged or Bailed Out critical card.",
         modifiers: [],
         abilities: [{ id: "repair_critical_card", critical: ["radio_damaged", "bailed_out"], uses: 1 }],
-        restrictions: "Any American vehicle",
-        availability: ["Starter sets", "M4A1 Sherman", "M10 Wolverine"],
-        unique: 0
+        restrictions: { allOf: [{ type: "nation", value: "American" }] },
+        removeAbilities: [], availability: ["Starter sets", "M4A1 Sherman", "M10 Wolverine"], unique: 0
     },
     {
-        id: 76,
-        name: "Pudding and Tea",
-        points: 1,
-        type: "Consumable",
+        id: 76, name: "Pudding and Tea", points: 1, type: "Consumable",
         effect: "Repair a Radio Damaged or Bailed Out critical card.",
         modifiers: [],
         abilities: [{ id: "repair_critical_card", critical: ["radio_damaged", "bailed_out"], uses: 1 }],
-        restrictions: "Any British vehicle",
-        availability: ["Starter sets", "Churchill VII"],
-        unique: 0
+        restrictions: { allOf: [{ type: "nation", value: "British" }] },
+        removeAbilities: [], availability: ["Starter sets", "Churchill VII"], unique: 0
     },
     {
-        id: 77,
-        name: "Chocolate",
-        points: 1,
-        type: "Consumable",
+        id: 77, name: "Chocolate", points: 1, type: "Consumable",
         effect: "Repair a Radio Damaged or Bailed Out critical card.",
         modifiers: [],
         abilities: [{ id: "repair_critical_card", critical: ["radio_damaged", "bailed_out"], uses: 1 }],
-        restrictions: "Any German vehicle",
-        availability: ["Starter sets", "Pz.Kpfw IV Ausf. H", "Tiger I", "E-100"],
-        unique: 0
+        restrictions: { allOf: [{ type: "nation", value: "German" }] },
+        removeAbilities: [], availability: ["Starter sets", "Pz.Kpfw IV Ausf. H", "Tiger I", "E-100"], unique: 0
     },
     {
-        id: 78,
-        name: "100-Octane Gasoline",
-        points: 1,
-        type: "Consumable",
+        id: 78, name: "100-Octane Gasoline", points: 1, type: "Consumable",
         effect: "+2 Initiative during the movement phase.",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [],
-        restrictions: "Any non-Russian vehicle",
-        availability: "Starter sets",
-        unique: 0
+        restrictions: { allOf: [{ type: "nation", operator: "not_equals", value: "Russian" }] },
+        removeAbilities: [], availability: "Starter sets", unique: 0
     },
     {
-        id: 79,
-        name: "105-Octane Gasoline",
-        points: 2,
-        type: "Consumable",
+        id: 79, name: "105-Octane Gasoline", points: 2, type: "Consumable",
         effect: "+3 Initiative during the movement phase.",
         modifiers: [{ stat: "initiative", value: 3, phase: "movement" }],
         abilities: [],
-        restrictions: "Any non-Russian vehicle",
-        availability: "Starter sets",
-        unique: 0
+        restrictions: { allOf: [{ type: "nation", operator: "not_equals", value: "Russian" }] },
+        removeAbilities: [], availability: "Starter sets", unique: 0
     },
     {
-        id: 80,
-        name: "Extra Combat Rations",
-        points: 1,
-        type: "Consumable",
+        id: 80, name: "Extra Combat Rations", points: 1, type: "Consumable",
         effect: "Repair a Radio Damaged or Bailed Out critical card.",
         modifiers: [],
         abilities: [{ id: "repair_critical_card", critical: ["radio_damaged", "bailed_out"], uses: 1 }],
-        restrictions: "Any Russian vehicle",
-        availability: ["Starter sets", "KV-1S", "IS-2", "T-54 First Prototype"],
-        unique: 0
+        restrictions: { allOf: [{ type: "nation", value: "Russian" }] },
+        removeAbilities: [], availability: ["Starter sets", "KV-1S", "IS-2", "T-54 First Prototype"], unique: 0
     },
     {
-        id: 81,
-        name: "Lend-Lease Oil",
-        points: 1,
-        type: "Consumable",
+        id: 81, name: "Lend-Lease Oil", points: 1, type: "Consumable",
         effect: "+2 Initiative during the movement phase.",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [],
-        restrictions: "Any Russian vehicle",
-        availability: ["Starter sets", "SU-100", "ISU-152", "T-62A"],
-        unique: 0
+        restrictions: { allOf: [{ type: "nation", value: "Russian" }] },
+        removeAbilities: [], availability: ["Starter sets", "SU-100", "ISU-152", "T-62A"], unique: 0
     },
     {
-        id: 82,
-        name: "Removed Speed Governor",
-        points: 1,
-        type: "Equipment",
+        id: 82, name: "Removed Speed Governor", points: 1, type: "Equipment",
         effect: "At the start of the movement phase, this tank may suffer 1 damage to gain +3 Initiative until the end of this phase.",
         modifiers: [{ stat: "initiative", value: 3, phase: "movement", condition: "suffer_1_damage", trigger: "start_of_movement_phase", duration: "end_of_phase" }],
         abilities: [{ id: "self_inflict_damage", value: 1, trigger: "start_of_movement_phase", optional: true }],
-        restrictions: "Any Soviet vehicle",
-        availability: "Starter sets",
-        unique: 0
+        restrictions: { allOf: [{ type: "nation", value: "Soviet" }] },
+        removeAbilities: [], availability: "Starter sets", unique: 0
     },
     {
-        id: 83,
-        name: "Improved Turret",
-        points: 2,
-        type: "Turret",
+        id: 83, name: "Improved Turret", points: 2, type: "Turret",
         effect: "+1 Initiative during the shooting phase.",
         modifiers: [{ stat: "initiative", value: 1, phase: "shooting" }],
         abilities: [],
-        restrictions: "Any vehicle without Assault Gun",
-        availability: "Starter sets",
-        unique: 0
+        restrictions: {
+            allOf: [
+                { type: "vehicle", value: "any" },
+                { type: "ability", operator: "not_has", value: "Assault Gun" }
+            ]
+        },
+        removeAbilities: [], availability: "Starter sets", unique: 0
     },
     {
-        id: 84,
-        name: "GM 6062 6-71M",
-        points: 2,
-        type: "Engine",
+        id: 84, name: "GM 6062 6-71M", points: 2, type: "Engine",
         effect: "+2 Initiative during the Movement Phase",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [],
-        restrictions: "Archer",
-        availability: "Archer",
-        unique: 0
+        restrictions: { allOf: [{ type: "tank", value: "Archer" }] },
+        removeAbilities: [], availability: "Archer", unique: 0
     },
     {
-        id: 85,
-        name: "OQF 17-PDR AT Gun Mk. VII",
-        points: 3,
-        type: "Gun",
+        id: 85, name: "OQF 17-PDR AT Gun Mk. VII", points: 3, type: "Gun",
         effect: "+1 Firepower",
         modifiers: [{ stat: "firepower", value: 1 }],
         abilities: [],
-        restrictions: "Archer",
-        availability: "Archer",
-        unique: 0
+        restrictions: { allOf: [{ type: "tank", value: "Archer" }] },
+        removeAbilities: [], availability: "Archer", unique: 0
     },
     {
-        id: 86,
-        name: "Requesting Fire",
-        points: 7,
-        type: "Radio",
+        id: 86, name: "Requesting Fire", points: 7, type: "Radio",
         effect: "+1 Initiative during the shooting phase. When shooting this tank may draw Line of Sight to a target from another friendly Tank.",
         modifiers: [{ stat: "initiative", value: 1, phase: "shooting" }],
         abilities: [{ id: "use_friendly_tank_line_of_sight", phase: "shooting", source: "friendly_tank" }],
-        restrictions: "Artillery",
-        availability: ["Sexton II", "M7 Priest", "Hummel"],
-        unique: 0
+        restrictions: { allOf: [{ type: "tankType", value: "artillery" }] },
+        removeAbilities: [], availability: ["Sexton II", "M7 Priest", "Hummel"], unique: 0
     },
     {
-        id: 87,
-        name: "Cayden Tole",
-        points: 6,
-        type: "Commander",
+        id: 87, name: "Cayden Tole", points: 6, type: "Commander",
         effect: "Repair (This Tank may attempt to Repair an additional Critical Card each turn.), Sixth Sense (At the start of the Shooting Phase roll a die, on a hit or crit this Tank may make a single move. This does not increase its Movement token.)",
         modifiers: [],
         abilities: [
             { id: "additional_critical_repair", value: 1 },
             { id: "move_on_roll", trigger: "start_of_shooting_phase", success: ["hit", "critical_hit"], moves: 1, movement_token_change: 0 }
         ],
-        restrictions: "British",
-        availability: "Challenger",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "British" }] },
+        removeAbilities: [], availability: "Challenger", unique: 1
     },
     {
-        id: 88,
-        name: "Frances Green",
-        points: 9,
-        type: "Commander",
+        id: 88, name: "Frances Green", points: 9, type: "Commander",
         effect: "Concealment (+1 Survivability while in Cover.), Sound Detection (+1 Survivability when Defending against an SPG)",
         modifiers: [
             { stat: "survivability", value: 1, condition: "in_cover" },
             { stat: "survivability", value: 1, condition: "defending_against_spg" }
         ],
         abilities: [],
-        restrictions: "British",
-        availability: "Tortoise",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "British" }] },
+        removeAbilities: [], availability: "Tortoise", unique: 1
     },
     {
-        id: 89,
-        name: "Peter Kingston",
-        points: 9,
-        type: "Commander",
+        id: 89, name: "Peter Kingston", points: 9, type: "Commander",
         effect: "Mentor (+2 Initiative in the movement phase for every two crew cards attached to this tank), Eagle Eye (when shooting, this tank may roll 1 less attack die, then modify a Hit to a Critical Hit)",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement", per: 2, count: "crew_cards_including_this_card" }],
         abilities: [{ id: "modify_hit_to_critical", phase: "shooting", cost: { stat: "attack_dice", value: -1 } }],
-        restrictions: "British",
-        availability: "Churchill VII",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "British" }] },
+        removeAbilities: [], availability: "Churchill VII", unique: 1
     },
     {
-        id: 90,
-        name: "Alice Moore",
-        points: 6,
-        type: "Driver",
+        id: 90, name: "Alice Moore", points: 6, type: "Driver",
         effect: "Preventative Maintenance (When Defending, this Tank may Modify a hit to a crit), Repair (This tank may attempt to Repair an additional Critical Card each turn.)",
         modifiers: [],
         abilities: [
             { id: "modify_defensive_hit_to_critical", trigger: "defending" },
             { id: "additional_critical_repair", value: 1 }
         ],
-        restrictions: "British",
-        availability: "Charioteer",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "British" }] },
+        removeAbilities: [], availability: "Charioteer", unique: 1
     },
     {
-        id: 91,
-        name: "Farley Cornell",
-        points: 12,
-        type: "Driver",
+        id: 91, name: "Farley Cornell", points: 12, type: "Driver",
         effect: "Off-Road Driving (+2 Initiative during the movement phase), Smooth Ride (When shooting, treat this tank's movement as one less when calculating its target's defence dice)",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [{ id: "reduce_movement_for_target_defence", value: 1, phase: "shooting", target: "defending_tank" }],
-        restrictions: "British",
-        availability: "Crusader",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "British" }] },
+        removeAbilities: [], availability: "Crusader", unique: 1
     },
     {
-        id: 92,
-        name: "Hubert McDowall",
-        points: 6,
-        type: "Driver",
+        id: 92, name: "Hubert McDowall", points: 6, type: "Driver",
         effect: "Off-Road Driving (+2 Initiative during the movement phase), Preventative Maintenance (When defending, this tank may modify a Hit to a Critical Hit).",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [{ id: "modify_defensive_hit_to_critical", trigger: "defending" }],
-        restrictions: "British",
-        availability: "",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "British" }] },
+        removeAbilities: [], availability: "", unique: 1
     },
     {
-        id: 93,
-        name: "Adrian Daughtry",
-        points: 8,
-        type: "Gunner",
+        id: 93, name: "Adrian Daughtry", points: 8, type: "Gunner",
         effect: "Snap Shot (Tank Without Assault Gun: +2 Initiative during the Shooting Phase), Concealment (+1 Survivability while In Cover.)",
         modifiers: [
             { stat: "initiative", value: 2, phase: "shooting", condition: "without_assault_gun" },
             { stat: "survivability", value: 1, condition: "in_cover" }
         ],
         abilities: [],
-        restrictions: "British",
-        availability: "FV215b (183)",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "British" }] },
+        removeAbilities: [], availability: "FV215b (183)", unique: 1
     },
     {
-        id: 94,
-        name: "Reuben Manyweather",
-        points: 2,
-        type: "Gunner",
+        id: 94, name: "Reuben Manyweather", points: 2, type: "Gunner",
         effect: "Armorer (+1 Firepower while this Tank is affected by a Crew Stunned or Optics Damaged Critical Card), Repair (This Tank may attempt to Repair an additional Critical Card each turn.)",
         modifiers: [{ stat: "firepower", value: 1, condition: ["crew_stunned", "optics_damaged"] }],
         abilities: [{ id: "additional_critical_repair", value: 1 }],
-        restrictions: "British",
-        availability: "Comet",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "British" }] },
+        removeAbilities: [], availability: "Comet", unique: 1
     },
     {
-        id: 95,
-        name: "Wayne Turvey",
-        points: 11,
-        type: "Gunner",
+        id: 95, name: "Wayne Turvey", points: 11, type: "Gunner",
         effect: "Designated Target (When shooting, the defending tank does not gain the In Cover bonus if it has already shot in this phase or has a movemenet token), Deadeye (Draw two critical cards for the first critical hit scored by this tank each turn. The shooting player choses one of these to apply and discards the other).",
         modifiers: [],
         abilities: [
             { id: "ignore_cover_bonus", phase: "shooting", target: "defending_tank", condition: ["target_has_shot_this_phase", "target_has_movement_token"] },
             { id: "draw_two_critical_cards_choose_one", condition: "first_critical_hit_each_turn" }
         ],
-        restrictions: "British",
-        availability: "Cromwell",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "British" }] },
+        removeAbilities: [], availability: "Cromwell", unique: 1
     },
     {
-        id: 96,
-        name: "Grace Johnson",
-        points: 4,
-        type: "Gunner",
+        id: 96, name: "Grace Johnson", points: 4, type: "Gunner",
         effect: "Snap Shot (+2 Initiative during the shooting phase), Repair (This Tank may attempt to Repair an additional Critical Card each turn.)",
         modifiers: [{ stat: "initiative", value: 2, phase: "shooting", condition: "without_assault_gun" }],
         abilities: [{ id: "additional_critical_repair", value: 1 }],
-        restrictions: "British",
-        availability: "Centurion Mk. I",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "British" }] },
+        removeAbilities: [], availability: "Centurion Mk. I", unique: 1
     },
     {
-        id: 97,
-        name: "Bridget Wood",
-        points: 7,
-        type: "Loader",
+        id: 97, name: "Bridget Wood", points: 7, type: "Loader",
         effect: "Adrenaline Rush (+1 firepower while In-the-red), Concealment (+1 Survivability while In Cover)",
         modifiers: [
             { stat: "firepower", value: 1, condition: "in_the_red" },
             { stat: "survivability", value: 1, condition: "in_cover" }
         ],
         abilities: [],
-        restrictions: "British",
-        availability: "Conqueror",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "British" }] },
+        removeAbilities: [], availability: "Conqueror", unique: 1
     },
     {
-        id: 98,
-        name: "Craig Maddocks",
-        points: 2,
-        type: "Loader",
+        id: 98, name: "Craig Maddocks", points: 2, type: "Loader",
         effect: "Adrenaline Rush (+1 Firepower while in-the-red), Firefighting (Re-roll a failed Repair roll when Repairing an Engine Fire Critical Card)",
         modifiers: [{ stat: "firepower", value: 1, condition: "in_the_red" }],
         abilities: [{ id: "reroll_failed_repair", critical: "engine_fire" }],
-        restrictions: "British",
-        availability: "Churchill I",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "British" }] },
+        removeAbilities: [], availability: "Churchill I", unique: 1
     },
     {
-        id: 99,
-        name: "Malcolm Pride",
-        points: 8,
-        type: "Loader",
+        id: 99, name: "Malcolm Pride", points: 8, type: "Loader",
         effect: "Safe Stowage (+1 Initiative during the shooting phase. Discard to cancel an Ammo Damaged critical card), Intuition (At the beginning of the shooting phase, discard an ammo upgrade card to gain +6 Initiative for the phase).",
         modifiers: [
             { stat: "initiative", value: 1, phase: "shooting" },
             { stat: "initiative", value: 6, phase: "shooting", condition: "discard_ammo_upgrade" }
         ],
         abilities: [{ id: "cancel_critical_card", critical: "ammo_damaged", uses: 1, requires_discard: true }],
-        restrictions: "British",
-        availability: "Sexton II",
-        unique: 1
+        restrictions: { allOf: [{ type: "nation", value: "British" }] },
+        removeAbilities: [], availability: "Sexton II", unique: 1
     },
     {
-        id: 100,
-        name: "Snap Shot",
-        points: 3,
-        type: "Driver",
+        id: 100, name: "Snap Shot", points: 3, type: "Driver",
         effect: "Snap Shot (+2 Initiative during the Shooting Phase)",
         modifiers: [{ stat: "initiative", value: 2, phase: "shooting", condition: "without_assault_gun" }],
         abilities: [],
-        restrictions: "All vehicles",
-        availability: "",
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: "", unique: 0
     },
     {
-        id: 101,
-        name: "Adrenaline Rush",
-        points: 1,
-        type: "Loader",
+        id: 101, name: "Adrenaline Rush", points: 1, type: "Loader",
         effect: "Adrenaline Rush (+1 firepower while in-the-red)",
         modifiers: [{ stat: "firepower", value: 1, condition: "in_the_red" }],
         abilities: [],
-        restrictions: "Any vehicle",
-        availability: "",
-        unique: 0
+        restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
+        removeAbilities: [], availability: "", unique: 0
     },
     {
-        id: 102,
-        name: "Burst HE Shell",
-        points: 3,
-        type: "Ammo",
+        id: 102, name: "Burst HE Shell", points: 3, type: "Ammo",
         effect: "Discard to use. Discard an uncancelled Critical Hit to apply a Stunned Critical token to the target Tank and each Tank within Close Range and Line of Sight of the target tank.",
         modifiers: [],
         abilities: [],
-        restrictions: "SPG only",
-        availability: "",
-        unique: 0
+        restrictions: { allOf: [{ type: "tankType", value: "artillery" }] },
+        removeAbilities: [], availability: "", unique: 0
     },
     {
-        id: 103,
-        name: "Heavy HEAT Shell",
-        points: 2,
-        type: "Ammo",
+        id: 103, name: "Heavy HEAT Shell", points: 2, type: "Ammo",
         effect: "Discard to use. -1 Firepower. Lose High Explosive. Gains Big Gun.",
-        modifiers: [],
-        abilities: [],
-        restrictions: "High Explosive; Firepower 7 or greater",
-        availability: "",
-        unique: 0
+        modifiers: [{ stat: "firepower", value: -1 }],
+        abilities: ["Big Gun"],
+        restrictions: {
+            allOf: [
+                { type: "ability", value: "High Explosive" },
+                { type: "stat", stat: "firepower", operator: ">=", value: 7 }
+            ]
+        },
+        removeAbilities: ["High Explosive"], availability: "", unique: 0
     },
     {
-        id: 104,
-        name: "Light HEAT Shell",
-        points: 2,
-        type: "Ammo",
+        id: 104, name: "Light HEAT Shell", points: 2, type: "Ammo",
         effect: "Discard to use. -1 Firepower. Lose High Explosive.",
-        modifiers: [],
+        modifiers: [{ stat: "firepower", value: -1 }],
         abilities: [],
-        restrictions: "High Explosive; Firepower 6 or less",
-        availability: "",
-        unique: 0
+        restrictions: {
+            allOf: [
+                { type: "ability", value: "High Explosive" },
+                { type: "stat", stat: "firepower", operator: "<=", value: 6 }
+            ]
+        },
+        removeAbilities: ["High Explosive"], availability: "", unique: 0
     },
     {
-        id: 105,
-        name: "Heavy (APCR) Shell",
-        points: 2,
-        type: "Ammo",
+        id: 105, name: "Heavy (APCR) Shell", points: 2, type: "Ammo",
         effect: "Discard to use. Add +1 Firepower when attacking a Tank at Close Range.",
         modifiers: [],
         abilities: [],
-        restrictions: "Firepower 5 or greater",
-        availability: "",
-        unique: 0
+        restrictions: {
+            allOf: [
+                { type: "stat", stat: "firepower", operator: ">=", value: 5 }
+            ]
+        },
+        removeAbilities: [], availability: "", unique: 0
     },
     {
-        id: 106,
-        name: "155mm AT Gun T7",
-        points: 1,
-        type: "Gun",
+        id: 106, name: "155mm AT Gun T7", points: 1, type: "Gun",
         effect: "-1 Initiative. Big Gun.",
-        modifiers: [{ stat: "initiative", value: -1}],
+        modifiers: [{ stat: "initiative", value: -1 }],
         abilities: ["Big Gun"],
-        restrictions: "T95",
-        availability: "",
-        unique: 0
+        restrictions: { allOf: [{ type: "tank", value: "T95" }] },
+        removeAbilities: [], availability: "", unique: 0
     },
-    {
+     {
         id: 107,
         name: "105mm AT Gun T5E1",
         points: -8,
         type: "Gun",
         effect: "+1 Initiative. -1 Firepower.",
-        modifiers: [{ stat: "initiative", value: 1}, { stat: "firepower", value: -1}],
+        modifiers: [{ stat: "initiative", value: 1 }, { stat: "firepower", value: -1 }],
         abilities: [],
-        restrictions: "T95",
+        restrictions: { allOf: [{ type: "tank", value: "T95" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2465,9 +2061,10 @@ window.WOT_CATALOG = {
         points: 3,
         type: "Engine",
         effect: "+2 Initiative during the Movement Phase.",
-        modifiers: [{ stat: "initiative", value: 2, phase: "movement"}],
+        modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [],
-        restrictions: "T95",
+        restrictions: { allOf: [{ type: "tank", value: "T95" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2477,9 +2074,10 @@ window.WOT_CATALOG = {
         points: 7,
         type: "Gun",
         effect: "+1 Firepower. +1 Initiative.",
-        modifiers: [{ stat: "firepower", value: 1}, { stat: "initiative", value: 1}],
+        modifiers: [{ stat: "firepower", value: 1 }, { stat: "initiative", value: 1 }],
         abilities: [],
-        restrictions: "M10 Wolverine",
+        restrictions: { allOf: [{ type: "tank", value: "M10 Wolverine" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2489,9 +2087,10 @@ window.WOT_CATALOG = {
         points: 3,
         type: "Turret",
         effect: "+2 Initiative during the Shooting Phase.",
-        modifiers: [{ stat: "initiative", value: 2, phase: "shooting"}],
+        modifiers: [{ stat: "initiative", value: 2, phase: "shooting" }],
         abilities: [],
-        restrictions: "M10 Wolverine",
+        restrictions: { allOf: [{ type: "tank", value: "M10 Wolverine" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2503,7 +2102,16 @@ window.WOT_CATALOG = {
         effect: "+1 Initiative",
         modifiers: [{ stat: "initiative", value: 1 }],
         abilities: [],
-        restrictions: "Cromwell; Crusader; Churchill VII; Sexton II; Valentine",
+        restrictions: {
+            anyOf: [
+                { type: "tank", value: "Cromwell" },
+                { type: "tank", value: "Crusader" },
+                { type: "tank", value: "Churchill VII" },
+                { type: "tank", value: "Sexton II" },
+                { type: "tank", value: "Valentine" }
+            ]
+        },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2513,9 +2121,10 @@ window.WOT_CATALOG = {
         points: 16,
         type: "Turret",
         effect: "+1 Survivability. +1 Green HP. Light Flank.",
-        modifiers: [{ stat: "survivability", value: 1 }, { stat: "hitPoints", value: [0,0,0,1] }],
+        modifiers: [{ stat: "survivability", value: 1 }, { stat: "hitPoints", value: [0, 0, 0, 1] }],
         abilities: ["Light Flank"],
-        restrictions: "Centurion Mk. I",
+        restrictions: { allOf: [{ type: "tank", value: "Centurion Mk. I" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2525,12 +2134,15 @@ window.WOT_CATALOG = {
         points: 11,
         type: "Gun",
         effect: "+1 Firepower. -1 Initiative.",
-        modifiers: [
-            { stat: "Firepower", value: 1 },
-            { stat: "Initiative", value: -1 }
-        ],
+        modifiers: [{ stat: "firepower", value: 1 }, { stat: "initiative", value: -1 }],
         abilities: [],
-        restrictions: "Centurion Mk. III turret only",
+        restrictions: {
+            allOf: [
+                { type: "tank", value: "Centurion Mk. I" },
+                { type: "upgrade", value: "Centurion Mk. III", category: "Turret" }
+            ]
+        },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2540,9 +2152,10 @@ window.WOT_CATALOG = {
         points: 6,
         type: "Gun",
         effect: "+1 Firepower",
-        modifiers: [{ stat: "Firepower", value: 1 }],
+        modifiers: [{ stat: "firepower", value: 1 }],
         abilities: [],
-        restrictions: "Charioteer",
+        restrictions: { allOf: [{ type: "tank", value: "Charioteer" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2552,9 +2165,16 @@ window.WOT_CATALOG = {
         points: 3,
         type: "Engine",
         effect: "+2 Initiative during the Movement Phase",
-        modifiers: [{ stat: "Initiative", value: 2, phase: "Movement" }],
+        modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [],
-        restrictions: "Charioteer; Cromwell; Comet",
+        restrictions: {
+            anyOf: [
+                { type: "tank", value: "Charioteer" },
+                { type: "tank", value: "Cromwell" },
+                { type: "tank", value: "Comet" }
+            ]
+        },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2564,9 +2184,10 @@ window.WOT_CATALOG = {
         points: 7,
         type: "Turret",
         effect: "+1 Hit Point",
-        modifiers: [{ stat: "Hit Points", value: 1 }],
+        modifiers: [{ stat: "hitPoints", value: 1 }],
         abilities: [],
-        restrictions: "M103",
+        restrictions: { allOf: [{ type: "tank", value: "M103" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2576,12 +2197,10 @@ window.WOT_CATALOG = {
         points: 7,
         type: "Gun",
         effect: "+1 Firepower. -1 Initiative.",
-        modifiers: [
-            { stat: "Firepower", value: 1 },
-            { stat: "Initiative", value: -1 }
-        ],
+        modifiers: [{ stat: "firepower", value: 1 }, { stat: "initiative", value: -1 }],
         abilities: [],
-        restrictions: "T29",
+        restrictions: { allOf: [{ type: "tank", value: "T29" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2591,12 +2210,10 @@ window.WOT_CATALOG = {
         points: 11,
         type: "Gun",
         effect: "+1 Firepower. -2 Initiative. Loses High Explosive.",
-        modifiers: [
-            { stat: "Firepower", value: 1 },
-            { stat: "Initiative", value: -2 }
-        ],
+        modifiers: [{ stat: "firepower", value: 1 }, { stat: "initiative", value: -2 }],
         abilities: [],
-        restrictions: "Churchill I",
+        restrictions: { allOf: [{ type: "tank", value: "Churchill I" }] },
+        removeAbilities: ["High Explosive"],
         availability: "",
         unique: 0
     },
@@ -2606,9 +2223,10 @@ window.WOT_CATALOG = {
         points: 10,
         type: "Gun",
         effect: "+3 Initiative. Loses High Explosive. When attacking, you must Modify a Hit to a Critical Hit.",
-        modifiers: [{ stat: "Initiative", value: 3 }],
+        modifiers: [{ stat: "initiative", value: 3 }],
         abilities: ["Arrow Shot"],
-        restrictions: "Churchill I",
+        restrictions: { allOf: [{ type: "tank", value: "Churchill I" }] },
+        removeAbilities: ["High Explosive"],
         availability: "",
         unique: 0
     },
@@ -2618,9 +2236,10 @@ window.WOT_CATALOG = {
         points: 8,
         type: "Turret",
         effect: "+1 Initiative",
-        modifiers: [{ stat: "Initiative", value: 1 }],
+        modifiers: [{ stat: "initiative", value: 1 }],
         abilities: [],
-        restrictions: "Churchill I",
+        restrictions: { allOf: [{ type: "tank", value: "Churchill I" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2630,9 +2249,10 @@ window.WOT_CATALOG = {
         points: 4,
         type: "Turret",
         effect: "-1 Initiative. Fortress: When this tank is the target of a Side Shot, do not subtract a Defence die.",
-        modifiers: [{ stat: "Initiative", value: -1 }],
+        modifiers: [{ stat: "initiative", value: -1 }],
         abilities: ["Fortress"],
-        restrictions: "Churchill VII",
+        restrictions: { allOf: [{ type: "tank", value: "Churchill VII" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2642,12 +2262,10 @@ window.WOT_CATALOG = {
         points: 4,
         type: "Gun",
         effect: "+1 Firepower. -2 Initiative.",
-        modifiers: [
-            { stat: "Firepower", value: 1 },
-            { stat: "Initiative", value: -2 }
-        ],
+        modifiers: [{ stat: "firepower", value: 1 }, { stat: "initiative", value: -2 }],
         abilities: [],
-        restrictions: "Churchill VII",
+        restrictions: { allOf: [{ type: "tank", value: "Churchill VII" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2657,9 +2275,15 @@ window.WOT_CATALOG = {
         points: 7,
         type: "Gun",
         effect: "-1 Firepower. Loses Big Gun. When attacking, may Modify a Critical Hit to a Hit.",
-        modifiers: [{ stat: "Firepower", value: -1 }],
+        modifiers: [{ stat: "firepower", value: -1 }],
         abilities: [],
-        restrictions: "Cromwell; Churchill VIII",
+        restrictions: {
+            anyOf: [
+                { type: "tank", value: "Cromwell" },
+                { type: "tank", value: "Churchill VIII" }
+            ]
+        },
+        removeAbilities: ["Big Gun"],
         availability: "",
         unique: 0
     },
@@ -2669,9 +2293,15 @@ window.WOT_CATALOG = {
         points: 3,
         type: "Engine",
         effect: "+2 Initiative during the Movement Phase",
-        modifiers: [{ stat: "Initiative", value: 2, phase: "Movement" }],
+        modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [],
-        restrictions: "Centurion Mk. I; Conqueror",
+        restrictions: {
+            anyOf: [
+                { type: "tank", value: "Centurion Mk. I" },
+                { type: "tank", value: "Conqueror" }
+            ]
+        },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2681,9 +2311,10 @@ window.WOT_CATALOG = {
         points: 5,
         type: "Turret",
         effect: "+1 Hit Point",
-        modifiers: [{ stat: "Hit Points", value: 1 }],
+        modifiers: [{ stat: "hitPoints", value: 1 }],
         abilities: [],
-        restrictions: "Conqueror",
+        restrictions: { allOf: [{ type: "tank", value: "Conqueror" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2693,9 +2324,10 @@ window.WOT_CATALOG = {
         points: 3,
         type: "Gun",
         effect: "+1 Firepower. High Explosive: Discard all Critical Hits before Assessing Damage.",
-        modifiers: [{ stat: "Firepower", value: 1 }],
+        modifiers: [{ stat: "firepower", value: 1 }],
         abilities: ["High Explosive"],
-        restrictions: "SU-85",
+        restrictions: { allOf: [{ type: "tank", value: "SU-85" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2705,9 +2337,15 @@ window.WOT_CATALOG = {
         points: 3,
         type: "Engine",
         effect: "+2 Initiative during the Movement Phase. Reroll failed repairs for Engine Fire.",
-        modifiers: [{ stat: "Initiative", value: 2, phase: "Movement" }],
+        modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [],
-        restrictions: "SU-85; T-34",
+        restrictions: {
+            anyOf: [
+                { type: "tank", value: "SU-85" },
+                { type: "tank", value: "T-34" }
+            ]
+        },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2717,9 +2355,10 @@ window.WOT_CATALOG = {
         points: 1,
         type: "Gun",
         effect: "+1 Initiative. Arrow Shot: When attacking, you must Modify a Hit to a Critical Hit.",
-        modifiers: [{ stat: "Initiative", value: 1 }],
+        modifiers: [{ stat: "initiative", value: 1 }],
         abilities: ["Arrow Shot"],
-        restrictions: "T-34",
+        restrictions: { allOf: [{ type: "tank", value: "T-34" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2729,9 +2368,10 @@ window.WOT_CATALOG = {
         points: 0,
         type: "Gun",
         effect: "+2 Initiative. Arrow Shot: When attacking, you must Modify a Hit to a Critical Hit.",
-        modifiers: [{ stat: "Initiative", value: 2 }],
+        modifiers: [{ stat: "initiative", value: 2 }],
         abilities: ["Arrow Shot"],
-        restrictions: "SU-76M",
+        restrictions: { allOf: [{ type: "tank", value: "SU-76M" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2741,9 +2381,16 @@ window.WOT_CATALOG = {
         points: 1,
         type: "Engine",
         effect: "+2 Initiative during the Movement Phase",
-        modifiers: [{ stat: "Initiative", value: 2, phase: "Movement" }],
+        modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [],
-        restrictions: "SU-76M; SU-122A; T-70",
+        restrictions: {
+            anyOf: [
+                { type: "tank", value: "SU-76M" },
+                { type: "tank", value: "SU-122A" },
+                { type: "tank", value: "T-70" }
+            ]
+        },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2753,9 +2400,10 @@ window.WOT_CATALOG = {
         points: 3,
         type: "Gun",
         effect: "+1 Firepower. Arrow Shot.",
-        modifiers: [{ stat: "Firepower", value: 1 }],
+        modifiers: [{ stat: "firepower", value: 1 }],
         abilities: ["Arrow Shot"],
-        restrictions: "T-70",
+        restrictions: { allOf: [{ type: "tank", value: "T-70" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2765,9 +2413,10 @@ window.WOT_CATALOG = {
         points: 3,
         type: "Engine",
         effect: "+2 Initiative during the Movement Phase",
-        modifiers: [{ stat: "Initiative", value: 2, phase: "Movement" }],
+        modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [],
-        restrictions: "T-54",
+        restrictions: { allOf: [{ type: "tank", value: "T-54" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2777,9 +2426,10 @@ window.WOT_CATALOG = {
         points: 3,
         type: "Engine",
         effect: "+2 Initiative during the Movement Phase",
-        modifiers: [{ stat: "Initiative", value: 2, phase: "Movement" }],
+        modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [],
-        restrictions: "SU-100",
+        restrictions: { allOf: [{ type: "tank", value: "SU-100" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2789,9 +2439,15 @@ window.WOT_CATALOG = {
         points: 3,
         type: "Engine",
         effect: "+2 Initiative during the Movement Phase",
-        modifiers: [{ stat: "Initiative", value: 2, phase: "Movement" }],
+        modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [],
-        restrictions: "KV-1S; ISU-152",
+        restrictions: {
+            anyOf: [
+                { type: "tank", value: "KV-1S" },
+                { type: "tank", value: "ISU-152" }
+            ]
+        },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2801,9 +2457,10 @@ window.WOT_CATALOG = {
         points: 7,
         type: "Gun",
         effect: "+2 Initiative",
-        modifiers: [{ stat: "Initiative", value: 2 }],
+        modifiers: [{ stat: "initiative", value: 2 }],
         abilities: [],
-        restrictions: "Jagdpanther",
+        restrictions: { allOf: [{ type: "tank", value: "Jagdpanther" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2813,12 +2470,15 @@ window.WOT_CATALOG = {
         points: -1,
         type: "Gun",
         effect: "+2 Initiative. -1 Firepower.",
-        modifiers: [
-            { stat: "Initiative", value: 2 },
-            { stat: "Firepower", value: -1 }
-        ],
+        modifiers: [{ stat: "initiative", value: 2 }, { stat: "firepower", value: -1 }],
         abilities: [],
-        restrictions: "Jagdpanther; Nashorn",
+        restrictions: {
+            anyOf: [
+                { type: "tank", value: "Jagdpanther" },
+                { type: "tank", value: "Nashorn" }
+            ]
+        },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2828,9 +2488,10 @@ window.WOT_CATALOG = {
         points: 3,
         type: "Gun",
         effect: "+1 Firepower. Arrow Shot.",
-        modifiers: [{ stat: "Firepower", value: 1 }],
+        modifiers: [{ stat: "firepower", value: 1 }],
         abilities: ["Arrow Shot"],
-        restrictions: "Panther",
+        restrictions: { allOf: [{ type: "tank", value: "Panther" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2840,9 +2501,10 @@ window.WOT_CATALOG = {
         points: 6,
         type: "Turret",
         effect: "+1 Initiative. Light Flank: When this tank is the target of a Side Shot, subtract an additional Defence die.",
-        modifiers: [{ stat: "Initiative", value: 1 }],
+        modifiers: [{ stat: "initiative", value: 1 }],
         abilities: ["Light Flank"],
-        restrictions: "Tiger II",
+        restrictions: { allOf: [{ type: "tank", value: "Tiger II" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2852,9 +2514,15 @@ window.WOT_CATALOG = {
         points: 5,
         type: "Gun",
         effect: "+1 Firepower",
-        modifiers: [{ stat: "Firepower", value: 1 }],
+        modifiers: [{ stat: "firepower", value: 1 }],
         abilities: [],
-        restrictions: "Challenger; Avenger turret only",
+        restrictions: {
+            allOf: [
+                { type: "tank", value: "Challenger" },
+                { type: "upgrade", value: "Avenger", category: "Turret" }
+            ]
+        },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2864,9 +2532,10 @@ window.WOT_CATALOG = {
         points: -8,
         type: "Turret",
         effect: "-1 Initiative. Loses Light Flank.",
-        modifiers: [{ stat: "Initiative", value: -1 }],
+        modifiers: [{ stat: "initiative", value: -1 }],
         abilities: [],
-        restrictions: "Challenger",
+        restrictions: { allOf: [{ type: "tank", value: "Challenger" }] },
+        removeAbilities: ["Light Flank"],
         availability: "",
         unique: 0
     },
@@ -2876,9 +2545,15 @@ window.WOT_CATALOG = {
         points: 19,
         type: "Gun",
         effect: "+1 Firepower",
-        modifiers: [{ stat: "Firepower", value: 1 }],
+        modifiers: [{ stat: "firepower", value: 1 }],
         abilities: [],
-        restrictions: "Conqueror; Tortoise",
+        restrictions: {
+            anyOf: [
+                { type: "tank", value: "Conqueror" },
+                { type: "tank", value: "Tortoise" }
+            ]
+        },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2888,9 +2563,10 @@ window.WOT_CATALOG = {
         points: -14,
         type: "Gun",
         effect: "-2 Firepower",
-        modifiers: [{ stat: "Firepower", value: -2 }],
+        modifiers: [{ stat: "firepower", value: -2 }],
         abilities: [],
-        restrictions: "Sherman VC Firefly",
+        restrictions: { allOf: [{ type: "tank", value: "Sherman VC Firefly" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2900,9 +2576,10 @@ window.WOT_CATALOG = {
         points: 3,
         type: "Engine",
         effect: "+2 Initiative during the Movement Phase",
-        modifiers: [{ stat: "Initiative", value: 2, phase: "Movement" }],
+        modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [],
-        restrictions: "Valentine",
+        restrictions: { allOf: [{ type: "tank", value: "Valentine" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2914,7 +2591,8 @@ window.WOT_CATALOG = {
         effect: "Loses Arrow Shot. High Explosive: Discard all Critical Hits before Assessing Damage.",
         modifiers: [],
         abilities: ["High Explosive"],
-        restrictions: "Crusader",
+        restrictions: { allOf: [{ type: "tank", value: "Crusader" }] },
+        removeAbilities: ["Arrow Shot"],
         availability: "",
         unique: 0
     },
@@ -2924,12 +2602,10 @@ window.WOT_CATALOG = {
         points: 6,
         type: "Gun",
         effect: "+1 Firepower. -1 Initiative.",
-        modifiers: [
-            { stat: "Firepower", value: 1 },
-            { stat: "Initiative", value: -1 }
-        ],
+        modifiers: [{ stat: "firepower", value: 1 }, { stat: "initiative", value: -1 }],
         abilities: [],
-        restrictions: "M4A3E2 Sherman Jumbo",
+        restrictions: { allOf: [{ type: "tank", value: "M4A3E2 Sherman Jumbo" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2939,9 +2615,17 @@ window.WOT_CATALOG = {
         points: 3,
         type: "Engine",
         effect: "+2 Initiative during the Movement Phase",
-        modifiers: [{ stat: "Initiative", value: 2, phase: "Movement" }],
+        modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [],
-        restrictions: "M4A1 Sherman; M4A1 Sherman (76mm); M18 Hellcat; M7 Priest",
+        restrictions: {
+            anyOf: [
+                { type: "tank", value: "M4A1 Sherman" },
+                { type: "tank", value: "M4A1 Sherman (76mm)" },
+                { type: "tank", value: "M18 Hellcat" },
+                { type: "tank", value: "M7 Priest" }
+            ]
+        },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2951,12 +2635,16 @@ window.WOT_CATALOG = {
         points: 1,
         type: "Gun",
         effect: "+2 Firepower. -1 Initiative. High Explosive.",
-        modifiers: [
-            { stat: "Firepower", value: 2 },
-            { stat: "Initiative", value: -1 }
-        ],
+        modifiers: [{ stat: "firepower", value: 2 }, { stat: "initiative", value: -1 }],
         abilities: ["High Explosive"],
-        restrictions: "M4A1 Sherman; M4A3E2 Sherman Jumbo; M4A3E8 Sherman",
+        restrictions: {
+            anyOf: [
+                { type: "tank", value: "M4A1 Sherman" },
+                { type: "tank", value: "M4A3E2 Sherman Jumbo" },
+                { type: "tank", value: "M4A3E8 Sherman" }
+            ]
+        },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2966,12 +2654,10 @@ window.WOT_CATALOG = {
         points: -10,
         type: "Gun",
         effect: "+1 Initiative. -1 Firepower.",
-        modifiers: [
-            { stat: "Initiative", value: 1 },
-            { stat: "Firepower", value: -1 }
-        ],
+        modifiers: [{ stat: "initiative", value: 1 }, { stat: "firepower", value: -1 }],
         abilities: [],
-        restrictions: "M103",
+        restrictions: { allOf: [{ type: "tank", value: "M103" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2981,9 +2667,10 @@ window.WOT_CATALOG = {
         points: 3,
         type: "Gun",
         effect: "+2 Initiative. High Explosive.",
-        modifiers: [{ stat: "Initiative", value: 2 }],
+        modifiers: [{ stat: "initiative", value: 2 }],
         abilities: ["High Explosive"],
-        restrictions: "Pz.Kpfw IV Ausf. H",
+        restrictions: { allOf: [{ type: "tank", value: "Pz.Kpfw IV Ausf. H" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -2993,9 +2680,15 @@ window.WOT_CATALOG = {
         points: 3,
         type: "Engine",
         effect: "+2 Initiative during the Movement Phase",
-        modifiers: [{ stat: "Initiative", value: 2, phase: "Movement" }],
+        modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [],
-        restrictions: "Tiger I; Tiger II",
+        restrictions: {
+            anyOf: [
+                { type: "tank", value: "Tiger I" },
+                { type: "tank", value: "Tiger II" }
+            ]
+        },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -3005,9 +2698,16 @@ window.WOT_CATALOG = {
         points: 1,
         type: "Engine",
         effect: "+1 Initiative during the Movement Phase",
-        modifiers: [{ stat: "Initiative", value: 1, phase: "Movement" }],
+        modifiers: [{ stat: "initiative", value: 1, phase: "movement" }],
         abilities: [],
-        restrictions: "Panther; Jagdpanther; Jagdtiger",
+        restrictions: {
+            anyOf: [
+                { type: "tank", value: "Panther" },
+                { type: "tank", value: "Jagdpanther" },
+                { type: "tank", value: "Jagdtiger" }
+            ]
+        },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -3017,9 +2717,15 @@ window.WOT_CATALOG = {
         points: 2,
         type: "Gun",
         effect: "+2 Firepower. High Explosive.",
-        modifiers: [{ stat: "Firepower", value: 2 }],
+        modifiers: [{ stat: "firepower", value: 2 }],
         abilities: ["High Explosive"],
-        restrictions: "StuG III Ausf. G; Jagdpanzer 38(t) Hetzer",
+        restrictions: {
+            anyOf: [
+                { type: "tank", value: "StuG III Ausf. G" },
+                { type: "tank", value: "Jagdpanzer 38(t) Hetzer" }
+            ]
+        },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -3029,9 +2735,10 @@ window.WOT_CATALOG = {
         points: 3,
         type: "Engine",
         effect: "+2 Initiative during the Movement Phase. Reroll failed repairs for Engine Fire.",
-        modifiers: [{ stat: "Initiative", value: 2, phase: "Movement" }],
+        modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [],
-        restrictions: "Jagdpanzer 38(t) Hetzer",
+        restrictions: { allOf: [{ type: "tank", value: "Jagdpanzer 38(t) Hetzer" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -3041,9 +2748,10 @@ window.WOT_CATALOG = {
         points: 2,
         type: "Gun",
         effect: "+2 Initiative",
-        modifiers: [{ stat: "Initiative", value: 2 }],
+        modifiers: [{ stat: "initiative", value: 2 }],
         abilities: [],
-        restrictions: "Pz.Kpfw III Ausf. J",
+        restrictions: { allOf: [{ type: "tank", value: "Pz.Kpfw III Ausf. J" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -3053,9 +2761,10 @@ window.WOT_CATALOG = {
         points: 4,
         type: "Gun",
         effect: "+1 Firepower",
-        modifiers: [{ stat: "Firepower", value: 1 }],
+        modifiers: [{ stat: "firepower", value: 1 }],
         abilities: [],
-        restrictions: "Pz.Kpfw III Ausf. J",
+        restrictions: { allOf: [{ type: "tank", value: "Pz.Kpfw III Ausf. J" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -3065,9 +2774,10 @@ window.WOT_CATALOG = {
         points: 1,
         type: "Engine",
         effect: "+2 Initiative during the Movement Phase",
-        modifiers: [{ stat: "Initiative", value: 2, phase: "Movement" }],
+        modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [],
-        restrictions: "Hummel",
+        restrictions: { allOf: [{ type: "tank", value: "Hummel" }] },
+        removeAbilities: [],
         availability: "",
         unique: 0
     },
@@ -3079,7 +2789,8 @@ window.WOT_CATALOG = {
         effect: "Situational Awareness (+2 Initiative), Call for Vengeance (When this tank is destroyed, all other tanks in this platoon gain +1 Initiative until the end of the next turn).",
         modifiers: [{ stat: "initiative", value: 2 }],
         abilities: [{ id: "platoon_initiative_bonus_on_destruction", stat: "initiative", value: 1, target: "other_friendly_tanks", duration: "end_of_next_turn" }],
-        restrictions: "British",
+        restrictions: { allOf: [{ type: "nation", value: "British" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3094,7 +2805,8 @@ window.WOT_CATALOG = {
             { id: "platoon_initiative_bonus", stat: "initiative", value: 1, phase: "shooting", target: "friendly_tanks", condition: "lower_base_initiative_than_owner" },
             { id: "grant_base_initiative", trigger: "start_of_shooting_phase", target: "friendly_tank", source: "owner_base_initiative", duration: "end_of_phase" }
         ],
-        restrictions: "British",
+        restrictions: { allOf: [{ type: "nation", value: "British" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3109,7 +2821,8 @@ window.WOT_CATALOG = {
             { id: "cancel_critical_card", critical: "ammo_damaged", uses: 1, requires_discard: true },
             { id: "additional_critical_repair", value: 1 }
         ],
-        restrictions: "British",
+        restrictions: { allOf: [{ type: "nation", value: "British" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3121,7 +2834,8 @@ window.WOT_CATALOG = {
         effect: "Off-Road Driving (+2 Initiative during the movement phase), Preventative Maintenance (When defending, this tank may modify a Hit to a Critical Hit).",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [{ id: "modify_defensive_hit_to_critical", trigger: "defending" }],
-        restrictions: "Soviet",
+        restrictions: { allOf: [{ type: "nation", value: "Soviet" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3136,7 +2850,8 @@ window.WOT_CATALOG = {
             { id: "modify_defensive_hit_to_critical", trigger: "defending" },
             { id: "additional_critical_repair", value: 1 }
         ],
-        restrictions: "Soviet",
+        restrictions: { allOf: [{ type: "nation", value: "Soviet" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3151,7 +2866,8 @@ window.WOT_CATALOG = {
             { stat: "initiative", value: 6, phase: "shooting", condition: "discard_ammo_upgrade" }
         ],
         abilities: [{ id: "cancel_critical_card", critical: "ammo_damaged", uses: 1, requires_discard: true }],
-        restrictions: "Soviet",
+        restrictions: { allOf: [{ type: "nation", value: "Soviet" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3163,7 +2879,8 @@ window.WOT_CATALOG = {
         effect: "Adrenaline Rush (+1 Firepower while in-the-red), Firefighting (Re-roll a failed repair roll when repairing an Engine Fire critical card).",
         modifiers: [{ stat: "firepower", value: 1, condition: "in_the_red" }],
         abilities: [{ id: "reroll_failed_repair", critical: "engine_fire" }],
-        restrictions: "Soviet",
+        restrictions: { allOf: [{ type: "nation", value: "Soviet" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3178,7 +2895,8 @@ window.WOT_CATALOG = {
             { stat: "survivability", value: 1, condition: "in_cover" }
         ],
         abilities: [],
-        restrictions: "Soviet",
+        restrictions: { allOf: [{ type: "nation", value: "Soviet" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3190,7 +2908,8 @@ window.WOT_CATALOG = {
         effect: "Situational Awareness (+2 Initiative), Firefighting (Re-roll a failed repair roll when repairing an Engine Fire critical card).",
         modifiers: [{ stat: "initiative", value: 2 }],
         abilities: [{ id: "reroll_failed_repair", critical: "engine_fire" }],
-        restrictions: "Soviet",
+        restrictions: { allOf: [{ type: "nation", value: "Soviet" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3205,7 +2924,8 @@ window.WOT_CATALOG = {
             { stat: "initiative", value: 1, phase: "movement" }
         ],
         abilities: [{ id: "additional_moves_after_deployment", value: 2, trigger: "after_deployment" }],
-        restrictions: "German",
+        restrictions: { allOf: [{ type: "nation", value: "German" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3217,7 +2937,8 @@ window.WOT_CATALOG = {
         effect: "Situational Awareness (+2 Initiative), Call for Vengeance (When this tank is destroyed, all other tanks in this platoon gain +1 Initiative until the end of the next turn).",
         modifiers: [{ stat: "initiative", value: 2 }],
         abilities: [{ id: "platoon_initiative_bonus_on_destruction", stat: "initiative", value: 1, target: "other_friendly_tanks", duration: "end_of_next_turn" }],
-        restrictions: "German",
+        restrictions: { allOf: [{ type: "nation", value: "German" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3232,7 +2953,8 @@ window.WOT_CATALOG = {
             { stat: "initiative", value: 1, phase: "movement" }
         ],
         abilities: [{ id: "additional_moves_after_deployment", value: 2, trigger: "after_deployment" }],
-        restrictions: "German",
+        restrictions: { allOf: [{ type: "nation", value: "German" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3244,7 +2966,8 @@ window.WOT_CATALOG = {
         effect: "Mentor (+2 Initiative during the movement phase for every two crew cards attached to this tank), Eagle Eye (When shooting, this tank may roll one less attack die, then modify a Hit to a Critical Hit).",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement", per: 2, count: "crew_cards_including_this_card" }],
         abilities: [{ id: "modify_hit_to_critical", phase: "shooting", cost: { stat: "attack_dice", value: -1 } }],
-        restrictions: "German",
+        restrictions: { allOf: [{ type: "nation", value: "German" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3259,7 +2982,8 @@ window.WOT_CATALOG = {
             { stat: "survivability", value: 1, condition: "defending_against_spg" }
         ],
         abilities: [],
-        restrictions: "German",
+        restrictions: { allOf: [{ type: "nation", value: "German" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3274,7 +2998,8 @@ window.WOT_CATALOG = {
             { id: "ignore_cover_bonus", phase: "shooting", target: "defending_tank", condition: ["target_has_shot_this_phase", "target_has_movement_token"] },
             { id: "draw_two_critical_cards_choose_one", condition: "first_critical_hit_each_turn" }
         ],
-        restrictions: "German",
+        restrictions: { allOf: [{ type: "nation", value: "German" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3289,7 +3014,8 @@ window.WOT_CATALOG = {
             { stat: "survivability", value: 1, condition: "in_cover" }
         ],
         abilities: [],
-        restrictions: "German",
+        restrictions: { allOf: [{ type: "nation", value: "German" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3304,7 +3030,8 @@ window.WOT_CATALOG = {
             { id: "additional_critical_repair", value: 1 },
             { id: "move_on_roll", trigger: "start_of_shooting_phase", success: ["hit", "critical_hit"], moves: 1, movement_token_change: 0 }
         ],
-        restrictions: "German",
+        restrictions: { allOf: [{ type: "nation", value: "German" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3316,7 +3043,8 @@ window.WOT_CATALOG = {
         effect: "Off-Road Driving (+2 Initiative during the movement phase), Smooth Ride (When shooting, treat this tank's movement as one less when calculating its target's defence dice).",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [{ id: "reduce_movement_for_target_defence", value: 1, phase: "shooting", target: "defending_tank" }],
-        restrictions: "German",
+        restrictions: { allOf: [{ type: "nation", value: "German" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3328,7 +3056,8 @@ window.WOT_CATALOG = {
         effect: "Off-Road Driving (+2 Initiative during the movement phase), Preventative Maintenance (When defending, this tank may modify a Hit to a Critical Hit).",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [{ id: "modify_defensive_hit_to_critical", trigger: "defending" }],
-        restrictions: "German",
+        restrictions: { allOf: [{ type: "nation", value: "German" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3343,7 +3072,8 @@ window.WOT_CATALOG = {
             { id: "modify_defensive_hit_to_critical", trigger: "defending" },
             { id: "additional_critical_repair", value: 1 }
         ],
-        restrictions: "German",
+        restrictions: { allOf: [{ type: "nation", value: "German" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3358,7 +3088,8 @@ window.WOT_CATALOG = {
             { id: "cancel_critical_card", critical: "ammo_damaged", uses: 1, requires_discard: true },
             { id: "additional_critical_repair", value: 1 }
         ],
-        restrictions: "German",
+        restrictions: { allOf: [{ type: "nation", value: "German" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3370,7 +3101,8 @@ window.WOT_CATALOG = {
         effect: "Adrenaline Rush (+1 Firepower while in-the-red), Firefighting (Re-roll a failed repair roll when repairing an Engine Fire critical card).",
         modifiers: [{ stat: "firepower", value: 1, condition: "in_the_red" }],
         abilities: [{ id: "reroll_failed_repair", critical: "engine_fire" }],
-        restrictions: "German",
+        restrictions: { allOf: [{ type: "nation", value: "German" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3385,7 +3117,8 @@ window.WOT_CATALOG = {
             { stat: "initiative", value: 6, phase: "shooting", condition: "discard_ammo_upgrade" }
         ],
         abilities: [{ id: "cancel_critical_card", critical: "ammo_damaged", uses: 1, requires_discard: true }],
-        restrictions: "German",
+        restrictions: { allOf: [{ type: "nation", value: "German" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3400,7 +3133,8 @@ window.WOT_CATALOG = {
             { stat: "survivability", value: 1, condition: "in_cover" }
         ],
         abilities: [],
-        restrictions: "German",
+        restrictions: { allOf: [{ type: "nation", value: "German" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3412,7 +3146,8 @@ window.WOT_CATALOG = {
         effect: "Snap Shot (Tank without Assault Gun: +2 Initiative during the shooting phase), Repair (This tank may attempt to repair an additional critical card each turn).",
         modifiers: [{ stat: "initiative", value: 2, phase: "shooting", condition: "without_assault_gun" }],
         abilities: [{ id: "additional_critical_repair", value: 1 }],
-        restrictions: "German",
+        restrictions: { allOf: [{ type: "nation", value: "German" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3427,7 +3162,8 @@ window.WOT_CATALOG = {
             { stat: "survivability", value: 1, condition: "defending_against_spg" }
         ],
         abilities: [],
-        restrictions: "Soviet",
+        restrictions: { allOf: [{ type: "nation", value: "Soviet" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3439,7 +3175,8 @@ window.WOT_CATALOG = {
         effect: "Mentor (+2 Initiative during the movement phase for every two crew cards attached to this tank), Eagle Eye (When shooting, this tank may roll one less attack die, then modify a Hit to a Critical Hit).",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement", per: 2, count: "crew_cards_including_this_card" }],
         abilities: [{ id: "modify_hit_to_critical", phase: "shooting", cost: { stat: "attack_dice", value: -1 } }],
-        restrictions: "Soviet",
+        restrictions: { allOf: [{ type: "nation", value: "Soviet" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3454,7 +3191,8 @@ window.WOT_CATALOG = {
             { id: "additional_critical_repair", value: 1 },
             { id: "move_on_roll", trigger: "start_of_shooting_phase", success: ["hit", "critical_hit"], moves: 1, movement_token_change: 0 }
         ],
-        restrictions: "Soviet",
+        restrictions: { allOf: [{ type: "nation", value: "Soviet" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3469,7 +3207,8 @@ window.WOT_CATALOG = {
             { stat: "survivability", value: 1, condition: "in_cover" }
         ],
         abilities: [],
-        restrictions: "Soviet",
+        restrictions: { allOf: [{ type: "nation", value: "Soviet" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3481,7 +3220,8 @@ window.WOT_CATALOG = {
         effect: "Snap Shot (Tank without Assault Gun: +2 Initiative during the shooting phase), Repair (This tank may attempt to repair an additional critical card each turn).",
         modifiers: [{ stat: "initiative", value: 2, phase: "shooting", condition: "without_assault_gun" }],
         abilities: [{ id: "additional_critical_repair", value: 1 }],
-        restrictions: "Soviet",
+        restrictions: { allOf: [{ type: "nation", value: "Soviet" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     },
@@ -3496,7 +3236,8 @@ window.WOT_CATALOG = {
             { id: "ignore_cover_bonus", phase: "shooting", target: "defending_tank", condition: ["target_has_shot_this_phase", "target_has_movement_token"] },
             { id: "draw_two_critical_cards_choose_one", condition: "first_critical_hit_each_turn" }
         ],
-        restrictions: "Soviet",
+        restrictions: { allOf: [{ type: "nation", value: "Soviet" }] },
+        removeAbilities: [],
         availability: "",
         unique: 1
     }
