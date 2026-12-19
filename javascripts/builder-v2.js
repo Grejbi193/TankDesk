@@ -2616,40 +2616,6 @@ function getEquippableOnText(card) {
   return "Not specified";
 }
   
-    function describeGroup(rules, separator) {
-      return rules
-        .map(describeRule)
-        .filter(Boolean)
-        .join(separator);
-    }
-  
-    if (Array.isArray(restrictions)) {
-      return describeGroup(restrictions, "; ") || "Not specified";
-    }
-  
-    if (typeof restrictions === "object") {
-      if (restrictions.type) {
-        return describeRule(restrictions) || "Not specified";
-      }
-  
-      const parts = [];
-  
-      if (Array.isArray(restrictions.allOf)) {
-        const allOf = describeGroup(restrictions.allOf, " and ");
-        if (allOf) parts.push(allOf);
-      }
-  
-      if (Array.isArray(restrictions.anyOf)) {
-        const anyOf = describeGroup(restrictions.anyOf, "; ");
-        if (anyOf) parts.push(anyOf);
-      }
-  
-      return parts.join(" and ") || "Not specified";
-    }
-  
-    return "Not specified";
-  }
-  
   document.addEventListener("click", (event) => {
     const cardInfo = event.target.closest("[data-card-info]");
     if (!cardInfo) return;
