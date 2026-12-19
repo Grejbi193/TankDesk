@@ -552,7 +552,13 @@
       const expectedCategory = rule.category
         ? normalize(rule.category)
         : "";
-  
+      console.log("UPGRADE CHECK:", {
+          expectedName,
+          expectedCategory,
+          currentSlotIndex,
+          upgradeSlots: unit.upgradeSlots,
+          turretUpgrade: upgradeById(112)
+      });
       return (unit.upgradeSlots || []).some((slot, index) => {
         // Ignore the slot currently being evaluated.
         if (index === currentSlotIndex) return false;
