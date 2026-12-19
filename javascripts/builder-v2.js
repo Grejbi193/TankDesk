@@ -612,7 +612,7 @@
         }
   
         if (value === "artillery" || value === "spg" || value === "spgonly") {
-          return isTankType("artillery");
+          return isTankType("spg");
         }
   
         const greater = value.match(/^firepower(\d+)(?:orgreater|andgreater|andabove|ormore)$/);
@@ -821,7 +821,7 @@
       if (rule === "mediumtank") return type === "mediumtank";
       if (rule === "heavytank") return type === "heavytank";
       if (rule === "tankdestroyer") return type === "tankdestroyer";
-      if (rule === "artillery" || rule === "spg") return type === "artillery" || type === "spg";
+      if (rule === "artillery" || rule === "spg") return type === "spg" || type === "spg";
 
       if (rule === "american" || rule === "unitedstates") {
         return nation === "american" || nation === "unitedstates";
