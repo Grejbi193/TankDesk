@@ -501,99 +501,213 @@
   }
 
   function compatibleUpgrade(tank, upgrade) {
-    const rawRestrictions = upgrade.restrictions;
-
+    const restrictions = upgrade.restrictions;
+  
     const normalize = (value) =>
-      String(value).toLowerCase().replace(/[^a-z0-9]/g, "");
-
+      String(value ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  
     const tankName = normalize(tank.name);
     const nation = normalize(tank.nation);
     const tankType = normalize(tank.tankType);
     const firepower = Number(tank.firepower) || 0;
-
     const abilities = tankAbilities(tank).map(normalize);
-
-    function matchesRule(restriction) {
-      const rule = normalize(restriction);
-
-      if (!rule) return true;
-
-      // General availability
-      if (rule === "allvehicles") return true;
-
-      // Tank types
-      if (rule === "alllighttanks") return tankType === "lighttank";
-      if (rule === "allmediumtanks") return tankType === "mediumtank";
-      if (rule === "allheavytanks") return tankType === "heavytank";
-      if (rule === "alltankdestroyers") return tankType === "tankdestroyer";
-      if (rule === "allartillery") return ["artillery", "spg"].includes(tankType);
-
-      if (rule === "artillery" || rule === "spg" || rule === "spgonly") {
-        return ["artillery", "spg"].includes(tankType);
+  
+    const nationAliases = {
+      american: ["american", "unitedstates", "us", "usa"],
+      british: ["british", "unitedkingdom", "uk"],
+      german: ["german", "germany"],
+      russian: ["russian", "soviet", "ussr"],
+      soviet: ["russian", "soviet", "ussr"]
+    };
+  
+    function isNation(value) {
+      const expected = normalize(value);
+  
+      if (expected === "notrussian") {
+        return !nationAliases.russian.includes(nation);
       }
-
-      // Tank abilities
-      if (rule === "highexplosive") {
-        return abilities.includes("highexplosive");
-      }
-
-      if (rule === "biggun") {
-        return abilities.includes("biggun");
-      }
-
-      if (rule === "assaultgun") {
-        return abilities.includes("assaultgun");
-      }
-
-      if (rule === "withoutassaultgun") {
-        return !abilities.includes("assaultgun");
-      }
-
-      // Firepower requirements
-      const greaterMatch = rule.match(/^firepower(\d+)(?:orgreater|andgreater|andabove|ormore|orgreaterthan)$/);
-
-      if (greaterMatch) {
-        return firepower >= Number(greaterMatch[1]);
-      }
-
-      const lessMatch = rule.match(/^firepower(\d+)(?:orless|andless|orlower|andbelow)$/);
-
-      if (lessMatch) {
-        return firepower <= Number(lessMatch[1]);
-      }
-
-      // Nation restrictions
-      if (rule === "anyamericanvehicle") return ["american", "unitedstates", "us"].includes(nation);
-      if (rule === "anybritishvehicle") return ["british", "unitedkingdom", "uk"].includes(nation);
-      if (rule === "anygermanvehicle") return ["german", "germany"].includes(nation);
-      if (rule === "anyrussianvehicle" || rule === "anysovietvehicle") {
-        return ["russian", "soviet", "ussr"].includes(nation);
-      }
-
-      if (rule === "anynonrussianvehicle") {
-        return !["russian", "soviet", "ussr"].includes(nation);
-      }
-
-      // Exact tank name or nation
-      return rule === tankName || rule === nation;
+  
+      return (nationAliases[expected] || [expected]).includes(nation);
     }
-
-    // Arrays represent alternative restriction groups (OR).
-    // Conditions within each string represent requirements (AND).
-    const restrictionGroups = Array.isArray(rawRestrictions)
-      ? rawRestrictions
-      : [rawRestrictions || "All vehicles"];
-
-    return restrictionGroups.some((group) => {
-      const conditions = String(group)
-        .split(/\s*(?:;|,|\band\b)\s*/i)
-        .map((condition) => condition.trim())
-        .filter(Boolean);
-
-      return conditions.every(matchesRule);
-    });
+  
+    function isTankType(value) {
+      const expected = normalize(value);
+  
+      const aliases = {
+        light: ["light", "lighttank"],
+        medium: ["medium", "mediumtank"],
+        heavy: ["heavy", "heavytank"],
+        tankdestroyer: ["tankdestroyer"],
+        artillery: ["artillery", "spg"],
+        spg: ["artillery", "spg"]
+      };
+  
+      return (aliases[expected] || [expected]).includes(tankType);
+    }
+  
+    function matchesRule(rule) {
+      if (!rule) return true;
+  
+      // Legacy string restrictions
+      if (typeof rule === "string") {
+        const value = normalize(rule);
+  
+        if (
+          value === "allvehicles" ||
+          value === "anyvehicle" ||
+          value === "any"
+        ) return true;
+  
+        if (value === "withoutassaultgun") {
+          return !abilities.includes("assaultgun");
+        }
+  
+        if (value === "highexplosive") {
+          return abilities.includes("highexplosive");
+        }
+  
+        if (value === "biggun") {
+          return abilities.includes("biggun");
+        }
+  
+        if (value === "assaultgun") {
+          return abilities.includes("assaultgun");
+        }
+  
+        if (value === "artillery" || value === "spg" || value === "spgonly") {
+          return isTankType("artillery");
+        }
+  
+        const greater = value.match(/^firepower(\d+)(?:orgreater|andgreater|andabove|ormore)$/);
+        if (greater) return firepower >= Number(greater[1]);
+  
+        const less = value.match(/^firepower(\d+)(?:orless|andless|orlower|andbelow)$/);
+        if (less) return firepower <= Number(less[1]);
+  
+        if (value.startsWith("any")) {
+          const nationValue = value
+            .replace(/^any/, "")
+            .replace(/vehicle$/, "");
+  
+          if (nationValue === "nonrussian") {
+            return !nationAliases.russian.includes(nation);
+          }
+  
+          if (nationValue) return isNation(nationValue);
+        }
+  
+        if (value.startsWith("all")) {
+          const typeValue = value
+            .replace(/^all/, "")
+            .replace(/tanks?$/, "");
+  
+          if (typeValue) return isTankType(typeValue);
+        }
+  
+        return value === tankName || value === nation;
+      }
+  
+      if (typeof rule !== "object") return false;
+  
+      const type = normalize(rule.type);
+      const value = rule.value;
+  
+      switch (type) {
+        case "vehicle":
+          return true;
+  
+        case "tank":
+        case "tankname":
+          return normalize(value) === tankName;
+  
+        case "nation":
+          return isNation(value);
+  
+        case "tanktype":
+          return isTankType(value);
+  
+        case "ability": {
+          const ability = normalize(value);
+          const present = abilities.includes(ability);
+  
+          if (
+            rule.operator === "absent" ||
+            rule.present === false
+          ) {
+            return !present;
+          }
+  
+          return present;
+        }
+  
+        case "stat": {
+          const stat = normalize(rule.stat);
+          const actual = stat === "firepower"
+            ? firepower
+            : Number(tank[rule.stat]);
+  
+          const expected = Number(value);
+  
+          if (!Number.isFinite(actual) || !Number.isFinite(expected)) {
+            return false;
+          }
+  
+          switch (rule.operator) {
+            case ">=": return actual >= expected;
+            case "<=": return actual <= expected;
+            case ">": return actual > expected;
+            case "<": return actual < expected;
+            case "!=": return actual !== expected;
+            case "=":
+            case "==":
+            case "===": return actual === expected;
+            default: return false;
+          }
+        }
+  
+        default:
+          return false;
+      }
+    }
+  
+    function matchesGroup(group) {
+      if (Array.isArray(group)) {
+        return group.every(matchesRule);
+      }
+  
+      if (!group || typeof group !== "object") {
+        return matchesRule(group);
+      }
+  
+      const allMatches = !Array.isArray(group.allOf) ||
+        group.allOf.every(matchesRule);
+  
+      const anyMatches = !Array.isArray(group.anyOf) ||
+        group.anyOf.some(matchesRule);
+  
+      return allMatches && anyMatches;
+    }
+  
+    // No restrictions means the upgrade is available to every tank.
+    if (!restrictions) return true;
+  
+    // New structured format: { allOf: [], anyOf: [] }
+    if (
+      typeof restrictions === "object" &&
+      !Array.isArray(restrictions)
+    ) {
+      return matchesGroup(restrictions);
+    }
+  
+    // Legacy array format: each entry is an alternative restriction group.
+    if (Array.isArray(restrictions)) {
+      return restrictions.some(matchesGroup);
+    }
+  
+    // Legacy single-string format.
+    return matchesRule(restrictions);
   }
-
+  
   function upgradesForSlot(tank, slot, unitIndex, slotIndex) {
     const definition = slotDefinitionsForTank(tank).find((item) =>
       item.id === slot.category
@@ -841,24 +955,59 @@
 
   function modifiedTankAbilities(unit, tank) {
     const abilities = [...tankAbilities(tank)];
-
+  
+    function removeAbility(name) {
+      const normalized = normalizeRuleName(name);
+  
+      for (let i = abilities.length - 1; i >= 0; i--) {
+        if (normalizeRuleName(abilities[i]) === normalized) {
+          abilities.splice(i, 1);
+        }
+      }
+    }
+  
+    function addAbility(name) {
+      const cleanName = String(name || "").trim();
+  
+      if (
+        cleanName &&
+        !abilities.some((ability) =>
+          normalizeRuleName(ability) === normalizeRuleName(cleanName)
+        )
+      ) {
+        abilities.push(cleanName);
+      }
+    }
+  
     selectedUpgrades(unit).forEach((upgrade) => {
+      // Explicit ability removals from the new catalog format.
+      const explicitRemovals = upgrade.removeAbilities || [];
+  
+      (Array.isArray(explicitRemovals)
+        ? explicitRemovals
+        : [explicitRemovals]
+      ).forEach(removeAbility);
+  
+      // Ability additions and legacy removal definitions.
       const raw = upgrade.abilities;
       if (!raw) return;
-
+  
       const additions = [];
       const removals = [];
-
+  
       if (Array.isArray(raw)) {
         raw.forEach((entry) => {
           if (typeof entry === "string") {
             additions.push(entry);
           } else if (entry && typeof entry === "object") {
             const name = entry.name || entry.ability || entry.title;
-            const action = String(entry.action || entry.operation || "add").toLowerCase();
-
+            const action = String(
+              entry.action || entry.operation || "add"
+            ).toLowerCase();
+  
             if (!name) return;
-            if (action === "remove" || action === "subtract" || action === "delete") {
+  
+            if (["remove", "subtract", "delete"].includes(action)) {
               removals.push(name);
             } else {
               additions.push(name);
@@ -868,35 +1017,17 @@
       } else if (typeof raw === "object") {
         const add = raw.add || raw.additions || [];
         const remove = raw.remove || raw.removals || [];
-
+  
         additions.push(...(Array.isArray(add) ? add : [add]));
         removals.push(...(Array.isArray(remove) ? remove : [remove]));
       } else if (typeof raw === "string") {
         additions.push(raw);
       }
-
-      removals.forEach((name) => {
-        const normalized = normalizeRuleName(name);
-        for (let i = abilities.length - 1; i >= 0; i--) {
-          if (normalizeRuleName(abilities[i]) === normalized) {
-            abilities.splice(i, 1);
-          }
-        }
-      });
-
-      additions.forEach((name) => {
-        const cleanName = String(name || "").trim();
-        if (
-          cleanName &&
-          !abilities.some((ability) =>
-            normalizeRuleName(ability) === normalizeRuleName(cleanName)
-          )
-        ) {
-          abilities.push(cleanName);
-        }
-      });
+  
+      removals.forEach(removeAbility);
+      additions.forEach(addAbility);
     });
-
+  
     return abilities;
   }
 
