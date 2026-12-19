@@ -67,7 +67,7 @@
 .health-high { background: #60935e; }
 .tank-stats { display: grid; grid-template-columns: repeat(4, minmax(42px, 1fr)); gap: 5px; }
 .tank-stats > div { display: flex; min-height: 39px; flex-direction: column; justify-content: center; gap: 2px; padding: 4px 7px; border-left: 2px solid #cbd6c7; background: #f3f5ef; }
-.tank-stats span { color: #7d887e; font: 700 8px 'Barlow Condensed', sans-serif; letter-spacing: .5px; }
+.tank-stats strong .tank-stat-modified {font: inherit; color: inherit; letter-spacing: inherit; opacity: 1; }
 .tank-stats strong { color: var(--deep); font: 700 16px/.95 'Barlow Condensed', sans-serif; }
 .tank-total span { color: #788279; font: 700 8px 'Barlow Condensed', sans-serif; letter-spacing: .6px; }
 .tank-total output { color: var(--deep); font: 700 24px/.95 'Barlow Condensed', sans-serif; }
