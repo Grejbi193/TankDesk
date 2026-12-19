@@ -365,7 +365,7 @@ window.WOT_CATALOG = {
     {
         id: 23,
         wave: 6,
-        name: "Hetzer",
+        name: "Jagdpanzer 38(T) Hetzer",
         tankType: "Tank Destroyer",
         nation: "German",
         points: 32,
@@ -781,7 +781,7 @@ window.WOT_CATALOG = {
     {
         id: 49,
         wave: 12,
-        name: "Centurion Mk. 1",
+        name: "Centurion Mk. I",
         tankType: "Medium Tank",
         nation: "British",
         points: 67,
@@ -1049,6 +1049,54 @@ window.WOT_CATALOG = {
         hitPoints: [1, 2, 2, 2],
         abilities: [],
         crew: [["Commander", "Radio Operator"], "Gunner", "Loader", "Driver"]
+    },
+    {
+        id: 66,
+        wave: ,
+        name: "T-44",
+        tankType: "Medium Tank",
+        nation: "Soviet",
+        points: 75,
+        tier: 8,
+        firepower: 5,
+        survivability: 2,
+        mobility: 3,
+        initiative: 6,
+        hitPoints: [1, 2, 2, 2],
+        abilities: ["Fortress"],
+        crew: ["Commander", "Gunner", ["Loader", "Radio Operator"],  "Driver"]
+    },
+    {
+        id: 67,
+        wave: ,
+        name: "AMX 30 B",
+        tankType: "Medium Tank",
+        nation: "French",
+        points: 115,
+        tier: 10,
+        firepower: 7,
+        survivability: 2,
+        mobility: 3,
+        initiative: 7,
+        hitPoints: [2, 2, 2, 3],
+        abilities: ["Light Flank"],
+        crew: ["Commander", "Gunner", "Driver", ["Loader", "Radio Operator"]]
+    },
+    {
+        id: 68,
+        wave: ,
+        name: "STRV 103B",
+        tankType: "Tank Destroyer",
+        nation: "Swedish",
+        points: 94,
+        tier: 10,
+        firepower: 8,
+        survivability: 2,
+        mobility: 2,
+        initiative: 4,
+        hitPoints: [2, 2, 2, 3],
+        abilities: ["Assault Gun", "Light Flank"],
+        crew: ["Commander", ["Driver", "Gunner"], ["Radio Operator", "Loader"]]
     }
     ],
     
@@ -2212,11 +2260,11 @@ window.WOT_CATALOG = {
         name: "Hubert McDowall",
         points: 6,
         type: "Driver",
-        effect: "Slot",
-        modifiers: [],
-        abilities: [],
+        effect: "Off-Road Driving (+2 Initiative during the movement phase), Preventative Maintenance (When defending, this tank may modify a Hit to a Critical Hit).",
+        modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
+        abilities: [{ id: "modify_defensive_hit_to_critical", trigger: "defending" }],
         restrictions: "British",
-        availability: "Archer",
+        availability: "",
         unique: 1
     },
     {
@@ -3023,6 +3071,435 @@ window.WOT_CATALOG = {
         availability: "",
         unique: 0
     },
+    {
+        id: 157,
+        name: "Marcus Quinn",
+        points: 6,
+        type: "Radio Operator",
+        effect: "Situational Awareness (+2 Initiative), Call for Vengeance (When this tank is destroyed, all other tanks in this platoon gain +1 Initiative until the end of the next turn).",
+        modifiers: [{ stat: "initiative", value: 2 }],
+        abilities: [{ id: "platoon_initiative_bonus_on_destruction", stat: "initiative", value: 1, target: "other_friendly_tanks", duration: "end_of_next_turn" }],
+        restrictions: "British",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 158,
+        name: "Aaron Meyrick",
+        points: 9,
+        type: "Radio Operator",
+        effect: "Situational Awareness (+2 Initiative), Signal Boosting (Tanks in this platoon that have a lower base Initiative than this tank gain +1 Initiative during the shooting phase), Relaying (At the start of the shooting phase, choose another tank to gain this tank's base Initiative until the end of the phase).",
+        modifiers: [{ stat: "initiative", value: 2 }],
+        abilities: [
+            { id: "platoon_initiative_bonus", stat: "initiative", value: 1, phase: "shooting", target: "friendly_tanks", condition: "lower_base_initiative_than_owner" },
+            { id: "grant_base_initiative", trigger: "start_of_shooting_phase", target: "friendly_tank", source: "owner_base_initiative", duration: "end_of_phase" }
+        ],
+        restrictions: "British",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 159,
+        name: "Philip Young",
+        points: 2,
+        type: "Loader",
+        effect: "Safe Stowage (+1 Initiative during the shooting phase. Discard to cancel an Ammo Damaged critical card), Repair (This tank may attempt to repair an additional critical card each turn).",
+        modifiers: [{ stat: "initiative", value: 1, phase: "shooting" }],
+        abilities: [
+            { id: "cancel_critical_card", critical: "ammo_damaged", uses: 1, requires_discard: true },
+            { id: "additional_critical_repair", value: 1 }
+        ],
+        restrictions: "British",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 160,
+        name: "Yaroslav Abdulov",
+        points: 8,
+        type: "Driver",
+        effect: "Off-Road Driving (+2 Initiative during the movement phase), Preventative Maintenance (When defending, this tank may modify a Hit to a Critical Hit).",
+        modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
+        abilities: [{ id: "modify_defensive_hit_to_critical", trigger: "defending" }],
+        restrictions: "Soviet",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 161,
+        name: "Ekaterina Petlyuk",
+        points: 9,
+        type: "Driver",
+        effect: "Preventative Maintenance (When defending, this tank may modify a Hit to a Critical Hit), Repair (This tank may attempt to repair an additional critical card each turn).",
+        modifiers: [],
+        abilities: [
+            { id: "modify_defensive_hit_to_critical", trigger: "defending" },
+            { id: "additional_critical_repair", value: 1 }
+        ],
+        restrictions: "Soviet",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 162,
+        name: "Timur Troshin",
+        points: 8,
+        type: "Loader",
+        effect: "Safe Stowage (+1 Initiative during the shooting phase. Discard to cancel an Ammo Damaged critical card), Intuition (At the beginning of the shooting phase, discard an Ammo upgrade card to gain +6 Initiative for the phase).",
+        modifiers: [
+            { stat: "initiative", value: 1, phase: "shooting" },
+            { stat: "initiative", value: 6, phase: "shooting", condition: "discard_ammo_upgrade" }
+        ],
+        abilities: [{ id: "cancel_critical_card", critical: "ammo_damaged", uses: 1, requires_discard: true }],
+        restrictions: "Soviet",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 163,
+        name: "Mikhail Travkin",
+        points: 2,
+        type: "Loader",
+        effect: "Adrenaline Rush (+1 Firepower while in-the-red), Firefighting (Re-roll a failed repair roll when repairing an Engine Fire critical card).",
+        modifiers: [{ stat: "firepower", value: 1, condition: "in_the_red" }],
+        abilities: [{ id: "reroll_failed_repair", critical: "engine_fire" }],
+        restrictions: "Soviet",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 164,
+        name: "Alexandra Kostrikova",
+        points: 7,
+        type: "Loader",
+        effect: "Adrenaline Rush (+1 Firepower while in-the-red), Concealment (+1 Survivability while in Cover).",
+        modifiers: [
+            { stat: "firepower", value: 1, condition: "in_the_red" },
+            { stat: "survivability", value: 1, condition: "in_cover" }
+        ],
+        abilities: [],
+        restrictions: "Soviet",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 165,
+        name: "Sergey Merinov",
+        points: 5,
+        type: "Radio Operator",
+        effect: "Situational Awareness (+2 Initiative), Firefighting (Re-roll a failed repair roll when repairing an Engine Fire critical card).",
+        modifiers: [{ stat: "initiative", value: 2 }],
+        abilities: [{ id: "reroll_failed_repair", critical: "engine_fire" }],
+        restrictions: "Soviet",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 166,
+        name: "Abel Smythe",
+        points: 9,
+        type: "Commander",
+        effect: "Concealment (+1 Survivability while in Cover), Recon (+1 Initiative during the movement phase. At the start of the game, immediately after deployment, this tank may make up to two moves).",
+        modifiers: [
+            { stat: "survivability", value: 1, condition: "in_cover" },
+            { stat: "initiative", value: 1, phase: "movement" }
+        ],
+        abilities: [{ id: "additional_moves_after_deployment", value: 2, trigger: "after_deployment" }],
+        restrictions: "German",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 167,
+        name: "Hans Baltzer",
+        points: 6,
+        type: "Radio Operator",
+        effect: "Situational Awareness (+2 Initiative), Call for Vengeance (When this tank is destroyed, all other tanks in this platoon gain +1 Initiative until the end of the next turn).",
+        modifiers: [{ stat: "initiative", value: 2 }],
+        abilities: [{ id: "platoon_initiative_bonus_on_destruction", stat: "initiative", value: 1, target: "other_friendly_tanks", duration: "end_of_next_turn" }],
+        restrictions: "German",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 168,
+        name: "Albrecht Dahl",
+        points: 9,
+        type: "Commander",
+        effect: "Concealment (+1 Survivability while in Cover), Recon (+1 Initiative during the movement phase. At the start of the game, immediately after deployment, this tank may make up to two moves).",
+        modifiers: [
+            { stat: "survivability", value: 1, condition: "in_cover" },
+            { stat: "initiative", value: 1, phase: "movement" }
+        ],
+        abilities: [{ id: "additional_moves_after_deployment", value: 2, trigger: "after_deployment" }],
+        restrictions: "German",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 169,
+        name: "Hugo Christen",
+        points: 9,
+        type: "Commander",
+        effect: "Mentor (+2 Initiative during the movement phase for every two crew cards attached to this tank), Eagle Eye (When shooting, this tank may roll one less attack die, then modify a Hit to a Critical Hit).",
+        modifiers: [{ stat: "initiative", value: 2, phase: "movement", per: 2, count: "crew_cards_including_this_card" }],
+        abilities: [{ id: "modify_hit_to_critical", phase: "shooting", cost: { stat: "attack_dice", value: -1 } }],
+        restrictions: "German",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 170,
+        name: "Hanna Scholtz",
+        points: 9,
+        type: "Commander",
+        effect: "Concealment (+1 Survivability while in Cover), Sound Detection (+1 Survivability when defending against an SPG).",
+        modifiers: [
+            { stat: "survivability", value: 1, condition: "in_cover" },
+            { stat: "survivability", value: 1, condition: "defending_against_spg" }
+        ],
+        abilities: [],
+        restrictions: "German",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 171,
+        name: "Robert Bloch",
+        points: 11,
+        type: "Gunner",
+        effect: "Designated Target (When shooting, the defending tank does not gain the In Cover bonus if it has already shot in this phase or has a movement token), Deadeye (Draw two critical cards for the first critical hit scored by this tank each turn. The shooting player chooses one of these to apply and discards the other).",
+        modifiers: [],
+        abilities: [
+            { id: "ignore_cover_bonus", phase: "shooting", target: "defending_tank", condition: ["target_has_shot_this_phase", "target_has_movement_token"] },
+            { id: "draw_two_critical_cards_choose_one", condition: "first_critical_hit_each_turn" }
+        ],
+        restrictions: "German",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 172,
+        name: "Erwin Prenzel",
+        points: 8,
+        type: "Gunner",
+        effect: "Snap Shot (Tank without Assault Gun: +2 Initiative during the shooting phase), Concealment (+1 Survivability while in Cover).",
+        modifiers: [
+            { stat: "initiative", value: 2, phase: "shooting", condition: "without_assault_gun" },
+            { stat: "survivability", value: 1, condition: "in_cover" }
+        ],
+        abilities: [],
+        restrictions: "German",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 173,
+        name: "Viktor Possinger",
+        points: 6,
+        type: "Commander",
+        effect: "Repair (This tank may attempt to repair an additional critical card each turn), Sixth Sense (At the start of the shooting phase, roll a die. On a Hit or Critical Hit this tank may make a single move. This move does not increase its movement token).",
+        modifiers: [],
+        abilities: [
+            { id: "additional_critical_repair", value: 1 },
+            { id: "move_on_roll", trigger: "start_of_shooting_phase", success: ["hit", "critical_hit"], moves: 1, movement_token_change: 0 }
+        ],
+        restrictions: "German",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 174,
+        name: "Philip Stulpnagel",
+        points: 12,
+        type: "Driver",
+        effect: "Off-Road Driving (+2 Initiative during the movement phase), Smooth Ride (When shooting, treat this tank's movement as one less when calculating its target's defence dice).",
+        modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
+        abilities: [{ id: "reduce_movement_for_target_defence", value: 1, phase: "shooting", target: "defending_tank" }],
+        restrictions: "German",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 175,
+        name: "Wilhelm Lindemann",
+        points: 8,
+        type: "Driver",
+        effect: "Off-Road Driving (+2 Initiative during the movement phase), Preventative Maintenance (When defending, this tank may modify a Hit to a Critical Hit).",
+        modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
+        abilities: [{ id: "modify_defensive_hit_to_critical", trigger: "defending" }],
+        restrictions: "German",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 176,
+        name: "Eva Becker",
+        points: 9,
+        type: "Driver",
+        effect: "Preventative Maintenance (When defending, this tank may modify a Hit to a Critical Hit), Repair (This tank may attempt to repair an additional critical card each turn).",
+        modifiers: [],
+        abilities: [
+            { id: "modify_defensive_hit_to_critical", trigger: "defending" },
+            { id: "additional_critical_repair", value: 1 }
+        ],
+        restrictions: "German",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 177,
+        name: "Bernold Knoke",
+        points: 2,
+        type: "Loader",
+        effect: "Safe Stowage (+1 Initiative during the shooting phase. Discard to cancel an Ammo Damaged critical card), Repair (This tank may attempt to repair an additional critical card each turn).",
+        modifiers: [{ stat: "initiative", value: 1, phase: "shooting" }],
+        abilities: [
+            { id: "cancel_critical_card", critical: "ammo_damaged", uses: 1, requires_discard: true },
+            { id: "additional_critical_repair", value: 1 }
+        ],
+        restrictions: "German",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 178,
+        name: "Andreas Hartman",
+        points: 2,
+        type: "Loader",
+        effect: "Adrenaline Rush (+1 Firepower while in-the-red), Firefighting (Re-roll a failed repair roll when repairing an Engine Fire critical card).",
+        modifiers: [{ stat: "firepower", value: 1, condition: "in_the_red" }],
+        abilities: [{ id: "reroll_failed_repair", critical: "engine_fire" }],
+        restrictions: "German",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 179,
+        name: "Markus Theissen",
+        points: 8,
+        type: "Loader",
+        effect: "Safe Stowage (+1 Initiative during the shooting phase. Discard to cancel an Ammo Damaged critical card), Intuition (At the beginning of the shooting phase, discard an Ammo upgrade card to gain +6 Initiative for the phase).",
+        modifiers: [
+            { stat: "initiative", value: 1, phase: "shooting" },
+            { stat: "initiative", value: 6, phase: "shooting", condition: "discard_ammo_upgrade" }
+        ],
+        abilities: [{ id: "cancel_critical_card", critical: "ammo_damaged", uses: 1, requires_discard: true }],
+        restrictions: "German",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 180,
+        name: "Iris Lahm",
+        points: 7,
+        type: "Loader",
+        effect: "Adrenaline Rush (+1 Firepower while in-the-red), Concealment (+1 Survivability while in Cover).",
+        modifiers: [
+            { stat: "firepower", value: 1, condition: "in_the_red" },
+            { stat: "survivability", value: 1, condition: "in_cover" }
+        ],
+        abilities: [],
+        restrictions: "German",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 181,
+        name: "Greta Irrgang",
+        points: 4,
+        type: "Gunner",
+        effect: "Snap Shot (Tank without Assault Gun: +2 Initiative during the shooting phase), Repair (This tank may attempt to repair an additional critical card each turn).",
+        modifiers: [{ stat: "initiative", value: 2, phase: "shooting", condition: "without_assault_gun" }],
+        abilities: [{ id: "additional_critical_repair", value: 1 }],
+        restrictions: "German",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 182,
+        name: "Anastasia Kalinina",
+        points: 9,
+        type: "Commander",
+        effect: "Concealment (+1 Survivability while in Cover), Sound Detection (+1 Survivability when defending against an SPG).",
+        modifiers: [
+            { stat: "survivability", value: 1, condition: "in_cover" },
+            { stat: "survivability", value: 1, condition: "defending_against_spg" }
+        ],
+        abilities: [],
+        restrictions: "Soviet",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 183,
+        name: "Nikita Ovsyanniko",
+        points: 9,
+        type: "Commander",
+        effect: "Mentor (+2 Initiative during the movement phase for every two crew cards attached to this tank), Eagle Eye (When shooting, this tank may roll one less attack die, then modify a Hit to a Critical Hit).",
+        modifiers: [{ stat: "initiative", value: 2, phase: "movement", per: 2, count: "crew_cards_including_this_card" }],
+        abilities: [{ id: "modify_hit_to_critical", phase: "shooting", cost: { stat: "attack_dice", value: -1 } }],
+        restrictions: "Soviet",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 184,
+        name: "Leon Khokhlov",
+        points: 6,
+        type: "Commander",
+        effect: "Repair (This tank may attempt to repair an additional critical card each turn), Sixth Sense (At the start of the shooting phase, roll a die. On a Hit or Critical Hit this tank may make a single move. This move does not increase its movement token).",
+        modifiers: [],
+        abilities: [
+            { id: "additional_critical_repair", value: 1 },
+            { id: "move_on_roll", trigger: "start_of_shooting_phase", success: ["hit", "critical_hit"], moves: 1, movement_token_change: 0 }
+        ],
+        restrictions: "Soviet",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 185,
+        name: "Andrey Habiulin",
+        points: 8,
+        type: "Gunner",
+        effect: "Snap Shot (Tank without Assault Gun: +2 Initiative during the shooting phase), Concealment (+1 Survivability while in Cover).",
+        modifiers: [
+            { stat: "initiative", value: 2, phase: "shooting", condition: "without_assault_gun" },
+            { stat: "survivability", value: 1, condition: "in_cover" }
+        ],
+        abilities: [],
+        restrictions: "Soviet",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 186,
+        name: "Maria Boyko",
+        points: 4,
+        type: "Gunner",
+        effect: "Snap Shot (Tank without Assault Gun: +2 Initiative during the shooting phase), Repair (This tank may attempt to repair an additional critical card each turn).",
+        modifiers: [{ stat: "initiative", value: 2, phase: "shooting", condition: "without_assault_gun" }],
+        abilities: [{ id: "additional_critical_repair", value: 1 }],
+        restrictions: "Soviet",
+        availability: "",
+        unique: 1
+    },
+    {
+        id: 187,
+        name: "Ivan Revinskiy",
+        points: 11,
+        type: "Gunner",
+        effect: "Designated Target (When shooting, the defending tank does not gain the In Cover bonus if it has already shot in this phase or has a movement token), Deadeye (Draw two critical cards for the first critical hit scored by this tank each turn. The shooting player chooses one of these to apply and discards the other).",
+        modifiers: [],
+        abilities: [
+            { id: "ignore_cover_bonus", phase: "shooting", target: "defending_tank", condition: ["target_has_shot_this_phase", "target_has_movement_token"] },
+            { id: "draw_two_critical_cards_choose_one", condition: "first_critical_hit_each_turn" }
+        ],
+        restrictions: "Soviet",
+        availability: "",
+        unique: 1
+    }
     ],
 
     criticals: [
