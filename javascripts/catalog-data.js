@@ -1382,7 +1382,7 @@ window.WOT_CATALOG = {
         removeAbilities: [], availability: ["Starter sets", "SU-100", "Tortoise", "M48A5 Patton"], unique: 0
     },
     {
-        id: 34, name: "Jack of All Trades", points: 4, type: "Driver",
+        id: 34, name: "Jack of All Trades", points: 4, type: "Crew - Any",
         effect: "At the start of each turn, choose one of the following: +2 Initiative during the shooting phase, +2 Initiative during the movement phase",
         modifiers: [],
         abilities: [{ id: "choose_modifier_each_turn", options: [
