@@ -3240,6 +3240,65 @@ window.WOT_CATALOG = {
         removeAbilities: [],
         availability: "",
         unique: 1
+    },
+    {
+        id: 188,
+        name: "75mm Gun M17",
+        points: 1,
+        type: "Gun",
+        effect: "+1 Initiative",
+        modifiers: [{ stat: "initiative", value: 1 }],
+        abilities: [],
+        restrictions: { allOf: [{ type: "tank", value: "M24 Chaffee" }] },
+        removeAbilities: [],
+        availability: "",
+        unique: 0
+    },
+    {
+        id: 189,
+        name: "90mm AT Gun M3",
+        points: 5,
+        type: "Gun",
+        effect: "+1 Firepower. -1 Initiative",
+        modifiers: [{ stat: "firepower", value: 1 }, { stat: "initiative", value: -1 }],
+        abilities: [],
+        restrictions: { allOf: [{ type: "tank", value: "M18 Hellcat" }] },
+        removeAbilities: [],
+        availability: "",
+        unique: 0
+    },
+    {
+        id: 190,
+        name: "105mm Howitzer M2A1",
+        points: 1,
+        type: "Gun",
+        effect: "+1 Initiative during Shooting Phase.",
+        modifiers: [{ stat: "initiative", value: 1, phase: "shooting" }],
+        abilities: [],
+        restrictions: { allOf: [{ type: "tank", value: "M7 Priest" }] },
+        removeAbilities: [],
+        availability: "",
+        unique: 0
+    },
+    {
+        id: 191,
+        name: "37mm Gun M5/M6",
+        points: 2,
+        type: "Gun",
+        effect: "While Attacking this Tank may take -1 Firepower to ignore the Assault Gun rule.",
+        modifiers: [],
+        abilities: [],
+        restrictions: { allOf: [{ type: "tank", value: "M3 Lee" }] },
+        removeAbilities: [],
+        availability: "",
+        unique: 0
+    },
+    {
+        id: 192, name: "Ford GAA", points: 2, type: "Engine",
+        effect: "+2 Initiative during the Movement Phase",
+        modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
+        abilities: [], restrictions: { anyof: [{ type: "tank", value: "M4A3E2 Sherman Jumbo" }, { type: "tank", value: "M4A3E8 Sherman" }] },
+        removeAbilities: [], availability: "", unique: 0
     }
     ],
 
