@@ -1052,7 +1052,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 66,
-        wave: ,
+        wave: 17,
         name: "T-44",
         tankType: "Medium Tank",
         nation: "Soviet",
@@ -1068,7 +1068,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 67,
-        wave: ,
+        wave: 17,
         name: "AMX 30 B",
         tankType: "Medium Tank",
         nation: "French",
@@ -1084,7 +1084,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 68,
-        wave: ,
+        wave: 17,
         name: "STRV 103B",
         tankType: "Tank Destroyer",
         nation: "Swedish",
