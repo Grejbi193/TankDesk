@@ -1999,8 +1999,8 @@ window.WOT_CATALOG = {
     {
         id: 103, name: "Heavy HEAT Shell", points: 2, type: "Ammo",
         effect: "Discard to use. -1 Firepower. Lose High Explosive. Gains Big Gun.",
-        modifiers: [{ stat: "firepower", value: -1 }],
-        abilities: ["Big Gun"],
+        modifiers: [],
+        abilities: [],
         restrictions: {
             allOf: [
                 { type: "ability", value: "High Explosive" },
@@ -2012,7 +2012,7 @@ window.WOT_CATALOG = {
     {
         id: 104, name: "Light HEAT Shell", points: 2, type: "Ammo",
         effect: "Discard to use. -1 Firepower. Lose High Explosive.",
-        modifiers: [{ stat: "firepower", value: -1 }],
+        modifiers: [],
         abilities: [],
         restrictions: {
             allOf: [
