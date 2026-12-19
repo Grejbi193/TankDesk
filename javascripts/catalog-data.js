@@ -1818,7 +1818,7 @@ window.WOT_CATALOG = {
         restrictions: {
             allOf: [
                 { type: "vehicle", value: "any" },
-                { type: "ability", operator: "not_has", value: "Assault Gun" }
+                { type: "ability", operator: "absent", value: "Assault Gun" }
             ]
         },
         removeAbilities: [], availability: "Starter sets", unique: 0
