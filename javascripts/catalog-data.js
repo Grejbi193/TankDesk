@@ -1125,7 +1125,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 4, name: "Improved Communications", points: 4, type: "Equipment",
-        effect: "+2 Initiative during the movement phase. Tanks in this platoon that have a lower base Initiative than this tank gain +2 Initiative during the shooting phase.",
+        effect: "+2 Initiative during the Movement Phase. Tanks in this platoon that have a lower base Initiative than this tank gain +2 Initiative during the Shooting Phase.",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [{ id: "platoon_initiative_bonus", value: 2, stat: "initiative", phase: "shooting", target: "friendly_tanks", condition: "lower_base_initiative_than_owner" }],
         restrictions: { allOf: [{ type: "tankType", value: "light" }] },
@@ -1133,7 +1133,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 5, name: "Improved Rotation Mechanism", points: 3, type: "Equipment",
-        effect: "+2 Initiative during the movement phase. +1 Initiative during the shooting phase.",
+        effect: "+2 Initiative during the Movement Phase. +1 Initiative during the Shooting Phase.",
         modifiers: [
             { stat: "initiative", value: 2, phase: "movement" },
             { stat: "initiative", value: 1, phase: "shooting" }
@@ -1146,7 +1146,7 @@ window.WOT_CATALOG = {
                 { type: "tankType", value: "artillery" }
             ]
         },
-        removeAbilities: [], availability: ["Hetzer", "Challenger", "T26E4 Super Pershing", "Loza's Sherman", "Charioteer", "FV215b (183)"], unique: 0
+        removeAbilities: [], availability: ["Jagdpanzer 38(T) Hetzer", "Challenger", "T26E4 Super Pershing", "Loza's M4-A2 Sherman", "Charioteer", "FV215b (183)"], unique: 0
     },
     {
         id: 6, name: "\"Wet\" Ammo Rack", points: 1, type: "Equipment",
@@ -1157,7 +1157,7 @@ window.WOT_CATALOG = {
             { id: "cancel_critical_card", critical: "ammo_damaged", uses: 1, requires_discard: true }
         ],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
-        removeAbilities: [], availability: ["Starter set", "M4A1 Sherman (76)"], unique: 0
+        removeAbilities: [], availability: ["Starter set", "M4A1 Sherman (76mm)"], unique: 0
     },
     {
         id: 7, name: "Armorer", points: 1, type: "Gunner",
@@ -1165,7 +1165,7 @@ window.WOT_CATALOG = {
         modifiers: [{ stat: "firepower", value: 1, condition: ["crew_stunned", "optics_damaged"] }],
         abilities: [],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
-        removeAbilities: [], availability: ["Starter sets", "Pzkpfw IV Ausf. H", "Jagdtiger", "T-10"], unique: 0
+        removeAbilities: [], availability: ["Starter sets", "Pz. Kpfw. IV Ausf. H", "Jagdtiger", "T-10"], unique: 0
     },
     {
         id: 8, name: "Automatic Fire Extinguisher", points: 2, type: "Consumable",
@@ -1176,8 +1176,8 @@ window.WOT_CATALOG = {
         removeAbilities: [], availability: "Starter sets", unique: 0
     },
     {
-        id: 9, name: "Battlefield Camoflage Scheme", points: 2, type: "Consumable",
-        effect: "Discard to use. +1 Survivability during the shooting phase.",
+        id: 9, name: "Battlefield Camouflage Scheme", points: 2, type: "Consumable",
+        effect: "Discard to use. +1 Survivability during the Shooting Phase.",
         modifiers: [],
         abilities: [],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
@@ -1221,7 +1221,7 @@ window.WOT_CATALOG = {
         modifiers: [{ stat: "survivability", value: 1, condition: "in_cover" }],
         abilities: [],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
-        removeAbilities: [], availability: ["Starter sets", "Sherman Firefly", "Hetzer", "SU-85", "Achilles", "Rheinmetall Skorpion"], unique: 0
+        removeAbilities: [], availability: ["Starter sets", "Sherman VC Firefly", "Jagdpanzer 38(T) Hetzer", "SU-85", "Achilles", "Rheinmetall Skorpion"], unique: 0
     },
     {
         id: 15, name: "Custom Paint Job", points: 2, type: "Consumable",
@@ -1233,7 +1233,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 16, name: "Cyclone Filter", points: 3, type: "Equipment",
-        effect: "+1 Initiative during the movement phase. Re-roll a failed repair roll when repairing an Engine Fire critical card.",
+        effect: "+1 Initiative during the Movement Phase. Re-roll a failed repair roll when repairing an Engine Fire critical card.",
         modifiers: [{ stat: "initiative", value: 1, phase: "movement" }],
         abilities: [{ id: "reroll_failed_repair", critical: "engine_fire" }],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
@@ -1261,11 +1261,11 @@ window.WOT_CATALOG = {
         modifiers: [],
         abilities: [{ id: "modify_hit_to_critical", phase: "shooting", cost: { stat: "attack_dice", value: -1 } }],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
-        removeAbilities: [], availability: ["Starter sets", "StuG III", "ISU-152", "M4A3E8", "Sexton II", "E-100"], unique: 0
+        removeAbilities: [], availability: ["Starter sets", "StuG III Ausf. G", "ISU-152", "M4A3E8 Sherman", "Sexton II", "E-100"], unique: 0
     },
     {
         id: 20, name: "Enhanced Gun Laying Drive", points: 2, type: "Equipment",
-        effect: "While stationary or have a Movement 1 token, this tank gains +2 Initiative during the shooting phase.",
+        effect: "While stationary or have a Movement 1 token, this tank gains +2 Initiative during the Shooting Phase.",
         modifiers: [{ stat: "initiative", value: 2, phase: "shooting", condition: ["stationary", "movement_token_1"] }],
         abilities: [],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
@@ -1273,7 +1273,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 21, name: "Enhanced Suspension", points: 2, type: "Equipment",
-        effect: "+1 Initiative during the movement phase.",
+        effect: "+1 Initiative during the Movement Phase.",
         modifiers: [{ stat: "initiative", value: 1, phase: "movement" }],
         abilities: [],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
@@ -1305,7 +1305,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 25, name: "Gun Rammer", points: 2, type: "Equipment",
-        effect: "+1 Initiative during the shooting phase.",
+        effect: "+1 Initiative during the Shooting Phase.",
         modifiers: [{ stat: "initiative", value: 1, phase: "shooting" }],
         abilities: [],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
@@ -1313,7 +1313,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 26, name: "Improved Aiming", points: 4, type: "Equipment",
-        effect: "Tank destroyers, artillery: +3 Initiative during the shooting phase. Others: +2 Initiative during the shooting phase.",
+        effect: "Tank destroyers, artillery: +3 Initiative during the Shooting Phase. Others: +2 Initiative during the Shooting Phase.",
         modifiers: [
             { stat: "initiative", value: 3, phase: "shooting", condition: ["tank_destroyer", "artillery"] },
             { stat: "initiative", value: 2, phase: "shooting", condition: "not_tank_destroyer_or_artillery" }
@@ -1324,7 +1324,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 27, name: "Improved Engine", points: 2, type: "Engine",
-        effect: "+1 Initiative during the movement phase.",
+        effect: "+1 Initiative during the Movement Phase.",
         modifiers: [{ stat: "initiative", value: 1, phase: "movement" }],
         abilities: [],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
@@ -1340,7 +1340,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 29, name: "Improved Hardening", points: 4, type: "Equipment",
-        effect: "+1 hit point (counts as red). Re-roll a failed repair roll when repairing a track destroyed critical card. Heavy tanks only: +1 Initiative during the movement phase.",
+        effect: "+1 hit point (counts as red). Re-roll a failed repair roll when repairing a track destroyed critical card. Heavy tanks only: +1 Initiative during the Movement Phase.",
         modifiers: [
             { stat: "hit_points", value: [1, 0, 0, 0] },
             { stat: "initiative", value: 1, phase: "movement", condition: "heavy_tank" }
@@ -1351,7 +1351,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 30, name: "Improved Radio", points: 4, type: "Radio",
-        effect: "At the start of the shooting phase, this tank may swap its base Initiative with another friendly tank unil the end of the phase.",
+        effect: "At the start of the Shooting Phase, this tank may swap its base Initiative with another friendly tank until the end of the phase.",
         modifiers: [],
         abilities: [{ id: "swap_base_initiative", trigger: "start_of_shooting_phase", target: "friendly_tank", duration: "end_of_phase" }],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
@@ -1359,7 +1359,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 31, name: "Improved Suspension", points: 2, type: "Suspension",
-        effect: "+1 Initiative during the movement phase.",
+        effect: "+1 Initiative during the Movement Phase.",
         modifiers: [{ stat: "initiative", value: 1, phase: "movement" }],
         abilities: [],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
@@ -1375,7 +1375,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 33, name: "Intuition", points: 5, type: "Loader",
-        effect: "At the beginning of teh shooting phase, discard an ammo upgrade card to gain +6 Initiative for the phase.",
+        effect: "At the beginning of the Shooting Phase, discard an ammo upgrade card to gain +6 Initiative for the phase.",
         modifiers: [{ stat: "initiative", value: 6, phase: "shooting", condition: "discard_ammo_upgrade" }],
         abilities: [],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
@@ -1383,14 +1383,14 @@ window.WOT_CATALOG = {
     },
     {
         id: 34, name: "Jack of All Trades", points: 4, type: "Crew - Any",
-        effect: "At the start of each turn, choose one of the following: +2 Initiative during the shooting phase, +2 Initiative during the movement phase",
+        effect: "At the start of each turn, choose one of the following: +2 Initiative during the Shooting Phase, +2 Initiative during the Movement Phase",
         modifiers: [],
         abilities: [{ id: "choose_modifier_each_turn", options: [
             { stat: "initiative", value: 2, phase: "shooting" },
             { stat: "initiative", value: 2, phase: "movement" }
         ] }],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
-        removeAbilities: [], availability: ["Starter sets", "PzKpfw IV Ausf. H", "Comet", "Rheinmetall Skorpion", "T57 Heavy Tank"], unique: 0
+        removeAbilities: [], availability: ["Starter sets", "Pz. Kpfw. IV Ausf. H", "Comet", "Rheinmetall Skorpion", "T57 Heavy Tank"], unique: 0
     },
     {
         id: 35, name: "Large First Aid Kit", points: 2, type: "Consumable",
@@ -1398,7 +1398,7 @@ window.WOT_CATALOG = {
         modifiers: [],
         abilities: [{ id: "cancel_critical_card", critical: "crew_injured", uses: 1 }],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
-        removeAbilities: [], availability: ["Starter sets", "Loza's Sherman", "Leopard 1"], unique: 0
+        removeAbilities: [], availability: ["Starter sets", "Loza's M4-A2 Sherman", "Leopard 1"], unique: 0
     },
     {
         id: 36, name: "Large Repair Kit", points: 2, type: "Consumable",
@@ -1429,7 +1429,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 39, name: "Mentor", points: 4, type: "Commander",
-        effect: "+2 Initiative during the movement phase for every 2 Crew Cards, including this crew card, attached to this tank.",
+        effect: "+2 Initiative during the Movement Phase for every 2 Crew Cards, including this crew card, attached to this tank.",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement", per: 2, count: "crew_cards_including_this_card" }],
         abilities: [],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
@@ -1449,7 +1449,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 41, name: "Off-Road Driving", points: 3, type: "Driver",
-        effect: "+2 Initiative during the movement phase.",
+        effect: "+2 Initiative during the Movement Phase.",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
@@ -1461,11 +1461,11 @@ window.WOT_CATALOG = {
         modifiers: [],
         abilities: [{ id: "modify_defensive_hit_to_critical", trigger: "defending" }],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
-        removeAbilities: [], availability: ["Starter sets", "T-34", "Pzkpfw III Ausf. J", "Comet", "T-62A", "M48A5 Patton"], unique: 0
+        removeAbilities: [], availability: ["Starter sets", "T-34", "Pz. Kpfw. III Ausf. J", "Comet", "T-62A", "M48A5 Patton"], unique: 0
     },
     {
         id: 43, name: "Recon", points: 3, type: "Commander",
-        effect: "+1 Initiative during the movement phase. At the start of the game, immediately after deployment, this tank may make up to two moves.",
+        effect: "+1 Initiative during the Movement Phase. At the start of the game, immediately after deployment, this tank may make up to two moves.",
         modifiers: [{ stat: "initiative", value: 1, phase: "movement" }],
         abilities: [{ id: "additional_moves_after_deployment", value: 2, trigger: "after_deployment" }],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
@@ -1473,11 +1473,11 @@ window.WOT_CATALOG = {
     },
     {
         id: 44, name: "Relaying", points: 6, type: "Radio Operator",
-        effect: "At the start of the shooting phase, choose another tank to gain this tank's base Initiative until the end of the phase.",
+        effect: "At the start of the Shooting Phase, choose another tank to gain this tank's base Initiative until the end of the phase.",
         modifiers: [],
         abilities: [{ id: "grant_base_initiative", trigger: "start_of_shooting_phase", target: "friendly_tank", source: "owner_base_initiative", duration: "end_of_phase" }],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
-        removeAbilities: [], availability: ["Starter sets", "M4A1 Sherman", "Panther", "Loza's Sherman"], unique: 0
+        removeAbilities: [], availability: ["Starter sets", "M4A1 Sherman", "Panther", "Loza's M4-A2 Sherman"], unique: 0
     },
     {
         id: 45, name: "Repair", points: 1, type: "Crew - Any",
@@ -1497,7 +1497,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 47, name: "Safe Stowage", points: 2, type: "Loader",
-        effect: "+1 Initiative during the shooting phase. Discard to cancel an Ammo Damaged critical card.",
+        effect: "+1 Initiative during the Shooting Phase. Discard to cancel an Ammo Damaged critical card.",
         modifiers: [{ stat: "initiative", value: 1, phase: "shooting" }],
         abilities: [{ id: "cancel_critical_card", critical: "ammo_damaged", uses: 1, requires_discard: true }],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
@@ -1505,7 +1505,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 48, name: "Signal Boosting", points: 3, type: "Radio Operator",
-        effect: "Tanks in this platoon that have a lower base Initiative than this tank gain +1 Initiative during the shooting phase.",
+        effect: "Tanks in this platoon that have a lower base Initiative than this tank gain +1 Initiative during the Shooting Phase.",
         modifiers: [],
         abilities: [{ id: "platoon_initiative_bonus", stat: "initiative", value: 1, phase: "shooting", target: "friendly_tanks", condition: "lower_base_initiative_than_owner" }],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
@@ -1521,11 +1521,11 @@ window.WOT_CATALOG = {
     },
     {
         id: 50, name: "Sixth Sense", points: 6, type: "Commander",
-        effect: "At the start of the shooting phase, roll a die. On a Hit or Critical Hit this tank may make a single move. This move does not increase its movement token.",
+        effect: "At the start of the Shooting Phase, roll a die. On a Hit or Critical Hit this tank may make a single move. This move does not increase its movement token.",
         modifiers: [],
         abilities: [{ id: "move_on_roll", trigger: "start_of_shooting_phase", success: ["hit", "critical_hit"], moves: 1, movement_token_change: 0 }],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
-        removeAbilities: [], availability: ["Starter sets", "Valentine", "IS-2", "M4A1 Sherman (76)", "T95"], unique: 0
+        removeAbilities: [], availability: ["Starter sets", "Valentine", "IS-2", "M4A1 Sherman (76mm)", "T95"], unique: 0
     },
     {
         id: 51, name: "Small First Aid Kit", points: 1, type: "Consumable",
@@ -1549,7 +1549,7 @@ window.WOT_CATALOG = {
         modifiers: [],
         abilities: [{ id: "reduce_movement_for_target_defence", value: 1, phase: "shooting", target: "defending_tank" }],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
-        removeAbilities: [], availability: ["Starter sets", "KV-1S", "M26 Pershing", "Challenger", "T26E4 Super Pershing", "Loza's Sherman", "Leopard 1"], unique: 0
+        removeAbilities: [], availability: ["Starter sets", "KV-1S", "M26 Pershing", "Challenger", "T26E4 Super Pershing", "Loza's M4-A2 Sherman", "Leopard 1"], unique: 0
     },
     {
         id: 54, name: "Sound Detection", points: 3, type: "Commander",
@@ -1577,14 +1577,14 @@ window.WOT_CATALOG = {
     },
     {
         id: 57, name: "Turbocharger", points: 4, type: "Equipment",
-        effect: "Medium tanks: +3 Initiative during the movement phase. All others: +2 Initiative during the movement phase.",
+        effect: "Medium tanks: +3 Initiative during the Movement Phase. All others: +2 Initiative during the Movement Phase.",
         modifiers: [
             { stat: "initiative", value: 3, phase: "movement", condition: "medium_tank" },
             { stat: "initiative", value: 2, phase: "movement", condition: "not_medium_tank" }
         ],
         abilities: [],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
-        removeAbilities: [], availability: ["T-34-85", "M4A3E8", "T-54", "M4A3E2", "Centurion Mk. I", "Leopard 1"], unique: 0
+        removeAbilities: [], availability: ["T-34-85", "M4A3E8 Sherman", "T-54", "M4A3E2 Sherman Jumbo", "Centurion Mk. I", "Leopard 1"], unique: 0
     },
     {
         id: 58, name: "Vertical Stabilizer", points: 4, type: "Equipment",
@@ -1592,11 +1592,11 @@ window.WOT_CATALOG = {
         modifiers: [],
         abilities: [{ id: "reroll_attack_die", value: 1, condition: ["stationary", "movement_token_1"] }],
         restrictions: { allOf: [{ type: "vehicle", value: "any" }] },
-        removeAbilities: [], availability: ["Starter sets", "Cromwell", "M4A1 Sherman (76)", "Panther", "Maus", "IS-7", "T-54 First Prototype"], unique: 0
+        removeAbilities: [], availability: ["Starter sets", "Cromwell", "M4A1 Sherman (76mm)", "Panther", "Maus", "IS-7", "T-54 First Prototype"], unique: 0
     },
     {
         id: 59, name: "Edwin Crane", points: 9, type: "Commander",
-        effect: "Mentor (+2 Initiative in the movement phase for every two crew cards attached to this tank), Eagle Eye (when shooting, this tank may roll 1 less attack die, then modify a Hit to a Critical Hit)",
+        effect: "Mentor (+2 Initiative in the Movement Phase for every two crew cards attached to this tank), Eagle Eye (when shooting, this tank may roll 1 less attack die, then modify a Hit to a Critical Hit)",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement", per: 2, count: "crew_cards_including_this_card" }],
         abilities: [{ id: "modify_hit_to_critical", phase: "shooting", cost: { stat: "attack_dice", value: -1 } }],
         restrictions: { allOf: [{ type: "nation", value: "American" }] },
@@ -1604,7 +1604,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 60, name: "Nathaniel Campbell", points: 6, type: "Commander",
-        effect: "Brothers in Arms - Commander (+2 initiative during the Movement phase for every two Brothers in Arms Crew Cards attached to this tank), Eagle Eye (when Shooting, this tank my roll -1 die, then modify a hit to a critical hit), Sixth Sense (At the start of the shooting phase, roll a die. On a Hit or Critical Hit this tank may make a single move. This move does not increase its movement token)",
+        effect: "Brothers in Arms - Commander (+2 initiative during the Movement phase for every two Brothers in Arms Crew Cards attached to this tank), Eagle Eye (when Shooting, this tank my roll -1 die, then modify a hit to a critical hit), Sixth Sense (At the start of the Shooting Phase, roll a die. On a Hit or Critical Hit this tank may make a single move. This move does not increase its movement token)",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement", per: 2, count: "brothers_in_arms_crew_cards" }],
         abilities: [
             { id: "modify_hit_to_critical", phase: "shooting", cost: { stat: "attack_dice", value: -1 } },
@@ -1645,7 +1645,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 64, name: "Michael Hanneman", points: 8, type: "Driver",
-        effect: "Off-Road Driving (+2 Initiative during the movement phase), Preventative Maintenance (When defending, this tank may modify a Hit to a Critical Hit)",
+        effect: "Off-Road Driving (+2 Initiative during the Movement Phase), Preventative Maintenance (When defending, this tank may modify a Hit to a Critical Hit)",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [{ id: "modify_defensive_hit_to_critical", trigger: "defending" }],
         restrictions: { allOf: [{ type: "nation", value: "American" }] },
@@ -1664,7 +1664,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 66, name: "Roberta Jackson", points: 4, type: "Gunner",
-        effect: "Snap Shot (Tank without Assault Gun, +2 initiative during the shooting phase), Repair (This Tank may attempt to Repair an additional Critical Card each turn.)",
+        effect: "Snap Shot (Tank without Assault Gun, +2 initiative during the Shooting Phase), Repair (This Tank may attempt to Repair an additional Critical Card each turn.)",
         modifiers: [{ stat: "initiative", value: 2, phase: "shooting", condition: "without_assault_gun" }],
         abilities: [{ id: "additional_critical_repair", value: 1 }],
         restrictions: { allOf: [{ type: "nation", value: "American" }] },
@@ -1701,11 +1701,11 @@ window.WOT_CATALOG = {
         ],
         abilities: [{ id: "cancel_critical_card", critical: "ammo_damaged", uses: 1, requires_discard: true }],
         restrictions: { allOf: [{ type: "nation", value: "American" }] },
-        removeAbilities: [], availability: "M4A1 Sherman (76)", unique: 1
+        removeAbilities: [], availability: "M4A1 Sherman (76mm)", unique: 1
     },
     {
         id: 70, name: "Luke Gomez", points: 2, type: "Loader",
-        effect: "Safe Stowage (+1 Initiative during the shooting phase. Discard to cancel an Ammo Damaged critical card), Repair (This tank may attempt to repair an additional critical card each turn).",
+        effect: "Safe Stowage (+1 Initiative during the Shooting Phase. Discard to cancel an Ammo Damaged critical card), Repair (This tank may attempt to repair an additional critical card each turn).",
         modifiers: [{ stat: "initiative", value: 1, phase: "shooting" }],
         abilities: [
             { id: "cancel_critical_card", critical: "ammo_damaged", uses: 1, requires_discard: true },
@@ -1720,7 +1720,7 @@ window.WOT_CATALOG = {
         modifiers: [{ stat: "firepower", value: 1, condition: ["crew_stunned", "optics_damaged"] }],
         abilities: [{ id: "additional_critical_repair", value: 1 }],
         restrictions: { allOf: [{ type: "nation", value: "American" }] },
-        removeAbilities: [], availability: "M4A3E8", unique: 1
+        removeAbilities: [], availability: "M4A3E8 Sherman", unique: 1
     },
     {
         id: 72, name: "Seth Douglas", points: 2, type: "Loader",
@@ -1772,7 +1772,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 78, name: "100-Octane Gasoline", points: 1, type: "Consumable",
-        effect: "+2 Initiative during the movement phase.",
+        effect: "+2 Initiative during the Movement Phase.",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [],
         restrictions: { anyOf: [{ type: "nation", value: "American" }, { type: "nation", value: "British" }, { type: "nation", value: "German" }] },
@@ -1780,7 +1780,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 79, name: "105-Octane Gasoline", points: 2, type: "Consumable",
-        effect: "+3 Initiative during the movement phase.",
+        effect: "+3 Initiative during the Movement Phase.",
         modifiers: [{ stat: "initiative", value: 3, phase: "movement" }],
         abilities: [],
         restrictions: { anyOf: [{ type: "nation", value: "American" }, { type: "nation", value: "British" }, { type: "nation", value: "German" }] },
@@ -1796,7 +1796,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 81, name: "Lend-Lease Oil", points: 1, type: "Consumable",
-        effect: "+2 Initiative during the movement phase.",
+        effect: "+2 Initiative during the Movement Phase.",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [],
         restrictions: { allOf: [{ type: "nation", value: "Soviet" }] },
@@ -1804,7 +1804,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 82, name: "Removed Speed Governor", points: 1, type: "Equipment",
-        effect: "At the start of the movement phase, this tank may suffer 1 damage to gain +3 Initiative until the end of this phase.",
+        effect: "At the start of the Movement Phase, this tank may suffer 1 damage to gain +3 Initiative until the end of this phase.",
         modifiers: [{ stat: "initiative", value: 3, phase: "movement", condition: "suffer_1_damage", trigger: "start_of_movement_phase", duration: "end_of_phase" }],
         abilities: [{ id: "self_inflict_damage", value: 1, trigger: "start_of_movement_phase", optional: true }],
         restrictions: { allOf: [{ type: "nation", value: "Soviet" }] },
@@ -1812,7 +1812,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 83, name: "Improved Turret", points: 2, type: "Turret",
-        effect: "+1 Initiative during the shooting phase.",
+        effect: "+1 Initiative during the Shooting Phase.",
         modifiers: [{ stat: "initiative", value: 1, phase: "shooting" }],
         abilities: [],
         restrictions: {
@@ -1841,7 +1841,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 86, name: "Requesting Fire", points: 7, type: "Radio",
-        effect: "+1 Initiative during the shooting phase. When shooting this tank may draw Line of Sight to a target from another friendly Tank.",
+        effect: "+1 Initiative during the Shooting Phase. When shooting this tank may draw Line of Sight to a target from another friendly Tank.",
         modifiers: [{ stat: "initiative", value: 1, phase: "shooting" }],
         abilities: [{ id: "use_friendly_tank_line_of_sight", phase: "shooting", source: "friendly_tank" }],
         restrictions: { allOf: [{ type: "tankType", value: "artillery" }] },
@@ -1871,7 +1871,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 89, name: "Peter Kingston", points: 9, type: "Commander",
-        effect: "Mentor (+2 Initiative in the movement phase for every two crew cards attached to this tank), Eagle Eye (when shooting, this tank may roll 1 less attack die, then modify a Hit to a Critical Hit)",
+        effect: "Mentor (+2 Initiative in the Movement Phase for every two crew cards attached to this tank), Eagle Eye (when shooting, this tank may roll 1 less attack die, then modify a Hit to a Critical Hit)",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement", per: 2, count: "crew_cards_including_this_card" }],
         abilities: [{ id: "modify_hit_to_critical", phase: "shooting", cost: { stat: "attack_dice", value: -1 } }],
         restrictions: { allOf: [{ type: "nation", value: "British" }] },
@@ -1890,7 +1890,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 91, name: "Farley Cornell", points: 12, type: "Driver",
-        effect: "Off-Road Driving (+2 Initiative during the movement phase), Smooth Ride (When shooting, treat this tank's movement as one less when calculating its target's defence dice)",
+        effect: "Off-Road Driving (+2 Initiative during the Movement Phase), Smooth Ride (When shooting, treat this tank's movement as one less when calculating its target's defence dice)",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [{ id: "reduce_movement_for_target_defence", value: 1, phase: "shooting", target: "defending_tank" }],
         restrictions: { allOf: [{ type: "nation", value: "British" }] },
@@ -1898,7 +1898,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 92, name: "Hubert McDowall", points: 6, type: "Driver",
-        effect: "Off-Road Driving (+2 Initiative during the movement phase), Preventative Maintenance (When defending, this tank may modify a Hit to a Critical Hit).",
+        effect: "Off-Road Driving (+2 Initiative during the Movement Phase), Preventative Maintenance (When defending, this tank may modify a Hit to a Critical Hit).",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [{ id: "modify_defensive_hit_to_critical", trigger: "defending" }],
         restrictions: { allOf: [{ type: "nation", value: "British" }] },
@@ -1936,7 +1936,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 96, name: "Grace Johnson", points: 4, type: "Gunner",
-        effect: "Snap Shot (+2 Initiative during the shooting phase), Repair (This Tank may attempt to Repair an additional Critical Card each turn.)",
+        effect: "Snap Shot (+2 Initiative during the Shooting Phase), Repair (This Tank may attempt to Repair an additional Critical Card each turn.)",
         modifiers: [{ stat: "initiative", value: 2, phase: "shooting", condition: "without_assault_gun" }],
         abilities: [{ id: "additional_critical_repair", value: 1 }],
         restrictions: { allOf: [{ type: "nation", value: "British" }] },
@@ -1963,7 +1963,7 @@ window.WOT_CATALOG = {
     },
     {
         id: 99, name: "Malcolm Pride", points: 8, type: "Loader",
-        effect: "Safe Stowage (+1 Initiative during the shooting phase. Discard to cancel an Ammo Damaged critical card), Intuition (At the beginning of the shooting phase, discard an ammo upgrade card to gain +6 Initiative for the phase).",
+        effect: "Safe Stowage (+1 Initiative during the Shooting Phase. Discard to cancel an Ammo Damaged critical card), Intuition (At the beginning of the Shooting Phase, discard an ammo upgrade card to gain +6 Initiative for the phase).",
         modifiers: [
             { stat: "initiative", value: 1, phase: "shooting" },
             { stat: "initiative", value: 6, phase: "shooting", condition: "discard_ammo_upgrade" }
@@ -2799,7 +2799,7 @@ window.WOT_CATALOG = {
         name: "Aaron Meyrick",
         points: 9,
         type: "Radio Operator",
-        effect: "Situational Awareness (+2 Initiative), Signal Boosting (Tanks in this platoon that have a lower base Initiative than this tank gain +1 Initiative during the shooting phase), Relaying (At the start of the shooting phase, choose another tank to gain this tank's base Initiative until the end of the phase).",
+        effect: "Situational Awareness (+2 Initiative), Signal Boosting (Tanks in this platoon that have a lower base Initiative than this tank gain +1 Initiative during the Shooting Phase), Relaying (At the start of the Shooting Phase, choose another tank to gain this tank's base Initiative until the end of the phase).",
         modifiers: [{ stat: "initiative", value: 2 }],
         abilities: [
             { id: "platoon_initiative_bonus", stat: "initiative", value: 1, phase: "shooting", target: "friendly_tanks", condition: "lower_base_initiative_than_owner" },
@@ -2815,7 +2815,7 @@ window.WOT_CATALOG = {
         name: "Philip Young",
         points: 2,
         type: "Loader",
-        effect: "Safe Stowage (+1 Initiative during the shooting phase. Discard to cancel an Ammo Damaged critical card), Repair (This tank may attempt to repair an additional critical card each turn).",
+        effect: "Safe Stowage (+1 Initiative during the Shooting Phase. Discard to cancel an Ammo Damaged critical card), Repair (This tank may attempt to repair an additional critical card each turn).",
         modifiers: [{ stat: "initiative", value: 1, phase: "shooting" }],
         abilities: [
             { id: "cancel_critical_card", critical: "ammo_damaged", uses: 1, requires_discard: true },
@@ -2831,7 +2831,7 @@ window.WOT_CATALOG = {
         name: "Yaroslav Abdulov",
         points: 8,
         type: "Driver",
-        effect: "Off-Road Driving (+2 Initiative during the movement phase), Preventative Maintenance (When defending, this tank may modify a Hit to a Critical Hit).",
+        effect: "Off-Road Driving (+2 Initiative during the Movement Phase), Preventative Maintenance (When defending, this tank may modify a Hit to a Critical Hit).",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [{ id: "modify_defensive_hit_to_critical", trigger: "defending" }],
         restrictions: { allOf: [{ type: "nation", value: "Soviet" }] },
@@ -2860,7 +2860,7 @@ window.WOT_CATALOG = {
         name: "Timur Troshin",
         points: 8,
         type: "Loader",
-        effect: "Safe Stowage (+1 Initiative during the shooting phase. Discard to cancel an Ammo Damaged critical card), Intuition (At the beginning of the shooting phase, discard an Ammo upgrade card to gain +6 Initiative for the phase).",
+        effect: "Safe Stowage (+1 Initiative during the Shooting Phase. Discard to cancel an Ammo Damaged critical card), Intuition (At the beginning of the Shooting Phase, discard an Ammo upgrade card to gain +6 Initiative for the phase).",
         modifiers: [
             { stat: "initiative", value: 1, phase: "shooting" },
             { stat: "initiative", value: 6, phase: "shooting", condition: "discard_ammo_upgrade" }
@@ -2918,7 +2918,7 @@ window.WOT_CATALOG = {
         name: "Abel Smythe",
         points: 9,
         type: "Commander",
-        effect: "Concealment (+1 Survivability while in Cover), Recon (+1 Initiative during the movement phase. At the start of the game, immediately after deployment, this tank may make up to two moves).",
+        effect: "Concealment (+1 Survivability while in Cover), Recon (+1 Initiative during the Movement Phase. At the start of the game, immediately after deployment, this tank may make up to two moves).",
         modifiers: [
             { stat: "survivability", value: 1, condition: "in_cover" },
             { stat: "initiative", value: 1, phase: "movement" }
@@ -2947,7 +2947,7 @@ window.WOT_CATALOG = {
         name: "Albrecht Dahl",
         points: 9,
         type: "Commander",
-        effect: "Concealment (+1 Survivability while in Cover), Recon (+1 Initiative during the movement phase. At the start of the game, immediately after deployment, this tank may make up to two moves).",
+        effect: "Concealment (+1 Survivability while in Cover), Recon (+1 Initiative during the Movement Phase. At the start of the game, immediately after deployment, this tank may make up to two moves).",
         modifiers: [
             { stat: "survivability", value: 1, condition: "in_cover" },
             { stat: "initiative", value: 1, phase: "movement" }
@@ -2963,7 +2963,7 @@ window.WOT_CATALOG = {
         name: "Hugo Christen",
         points: 9,
         type: "Commander",
-        effect: "Mentor (+2 Initiative during the movement phase for every two crew cards attached to this tank), Eagle Eye (When shooting, this tank may roll one less attack die, then modify a Hit to a Critical Hit).",
+        effect: "Mentor (+2 Initiative during the Movement Phase for every two crew cards attached to this tank), Eagle Eye (When shooting, this tank may roll one less attack die, then modify a Hit to a Critical Hit).",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement", per: 2, count: "crew_cards_including_this_card" }],
         abilities: [{ id: "modify_hit_to_critical", phase: "shooting", cost: { stat: "attack_dice", value: -1 } }],
         restrictions: { allOf: [{ type: "nation", value: "German" }] },
@@ -3008,7 +3008,7 @@ window.WOT_CATALOG = {
         name: "Erwin Prenzel",
         points: 8,
         type: "Gunner",
-        effect: "Snap Shot (Tank without Assault Gun: +2 Initiative during the shooting phase), Concealment (+1 Survivability while in Cover).",
+        effect: "Snap Shot (Tank without Assault Gun: +2 Initiative during the Shooting Phase), Concealment (+1 Survivability while in Cover).",
         modifiers: [
             { stat: "initiative", value: 2, phase: "shooting", condition: "without_assault_gun" },
             { stat: "survivability", value: 1, condition: "in_cover" }
@@ -3024,7 +3024,7 @@ window.WOT_CATALOG = {
         name: "Viktor Possinger",
         points: 6,
         type: "Commander",
-        effect: "Repair (This tank may attempt to repair an additional critical card each turn), Sixth Sense (At the start of the shooting phase, roll a die. On a Hit or Critical Hit this tank may make a single move. This move does not increase its movement token).",
+        effect: "Repair (This tank may attempt to repair an additional critical card each turn), Sixth Sense (At the start of the Shooting Phase, roll a die. On a Hit or Critical Hit this tank may make a single move. This move does not increase its movement token).",
         modifiers: [],
         abilities: [
             { id: "additional_critical_repair", value: 1 },
@@ -3040,7 +3040,7 @@ window.WOT_CATALOG = {
         name: "Philip Stulpnagel",
         points: 12,
         type: "Driver",
-        effect: "Off-Road Driving (+2 Initiative during the movement phase), Smooth Ride (When shooting, treat this tank's movement as one less when calculating its target's defence dice).",
+        effect: "Off-Road Driving (+2 Initiative during the Movement Phase), Smooth Ride (When shooting, treat this tank's movement as one less when calculating its target's defence dice).",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [{ id: "reduce_movement_for_target_defence", value: 1, phase: "shooting", target: "defending_tank" }],
         restrictions: { allOf: [{ type: "nation", value: "German" }] },
@@ -3053,7 +3053,7 @@ window.WOT_CATALOG = {
         name: "Wilhelm Lindemann",
         points: 8,
         type: "Driver",
-        effect: "Off-Road Driving (+2 Initiative during the movement phase), Preventative Maintenance (When defending, this tank may modify a Hit to a Critical Hit).",
+        effect: "Off-Road Driving (+2 Initiative during the Movement Phase), Preventative Maintenance (When defending, this tank may modify a Hit to a Critical Hit).",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
         abilities: [{ id: "modify_defensive_hit_to_critical", trigger: "defending" }],
         restrictions: { allOf: [{ type: "nation", value: "German" }] },
@@ -3082,7 +3082,7 @@ window.WOT_CATALOG = {
         name: "Bernold Knoke",
         points: 2,
         type: "Loader",
-        effect: "Safe Stowage (+1 Initiative during the shooting phase. Discard to cancel an Ammo Damaged critical card), Repair (This tank may attempt to repair an additional critical card each turn).",
+        effect: "Safe Stowage (+1 Initiative during the Shooting Phase. Discard to cancel an Ammo Damaged critical card), Repair (This tank may attempt to repair an additional critical card each turn).",
         modifiers: [{ stat: "initiative", value: 1, phase: "shooting" }],
         abilities: [
             { id: "cancel_critical_card", critical: "ammo_damaged", uses: 1, requires_discard: true },
@@ -3111,7 +3111,7 @@ window.WOT_CATALOG = {
         name: "Markus Theissen",
         points: 8,
         type: "Loader",
-        effect: "Safe Stowage (+1 Initiative during the shooting phase. Discard to cancel an Ammo Damaged critical card), Intuition (At the beginning of the shooting phase, discard an Ammo upgrade card to gain +6 Initiative for the phase).",
+        effect: "Safe Stowage (+1 Initiative during the Shooting Phase. Discard to cancel an Ammo Damaged critical card), Intuition (At the beginning of the Shooting Phase, discard an Ammo upgrade card to gain +6 Initiative for the phase).",
         modifiers: [
             { stat: "initiative", value: 1, phase: "shooting" },
             { stat: "initiative", value: 6, phase: "shooting", condition: "discard_ammo_upgrade" }
@@ -3143,7 +3143,7 @@ window.WOT_CATALOG = {
         name: "Greta Irrgang",
         points: 4,
         type: "Gunner",
-        effect: "Snap Shot (Tank without Assault Gun: +2 Initiative during the shooting phase), Repair (This tank may attempt to repair an additional critical card each turn).",
+        effect: "Snap Shot (Tank without Assault Gun: +2 Initiative during the Shooting Phase), Repair (This tank may attempt to repair an additional critical card each turn).",
         modifiers: [{ stat: "initiative", value: 2, phase: "shooting", condition: "without_assault_gun" }],
         abilities: [{ id: "additional_critical_repair", value: 1 }],
         restrictions: { allOf: [{ type: "nation", value: "German" }] },
@@ -3172,7 +3172,7 @@ window.WOT_CATALOG = {
         name: "Nikita Ovsyanniko",
         points: 9,
         type: "Commander",
-        effect: "Mentor (+2 Initiative during the movement phase for every two crew cards attached to this tank), Eagle Eye (When shooting, this tank may roll one less attack die, then modify a Hit to a Critical Hit).",
+        effect: "Mentor (+2 Initiative during the Movement Phase for every two crew cards attached to this tank), Eagle Eye (When shooting, this tank may roll one less attack die, then modify a Hit to a Critical Hit).",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement", per: 2, count: "crew_cards_including_this_card" }],
         abilities: [{ id: "modify_hit_to_critical", phase: "shooting", cost: { stat: "attack_dice", value: -1 } }],
         restrictions: { allOf: [{ type: "nation", value: "Soviet" }] },
@@ -3185,7 +3185,7 @@ window.WOT_CATALOG = {
         name: "Leon Khokhlov",
         points: 6,
         type: "Commander",
-        effect: "Repair (This tank may attempt to repair an additional critical card each turn), Sixth Sense (At the start of the shooting phase, roll a die. On a Hit or Critical Hit this tank may make a single move. This move does not increase its movement token).",
+        effect: "Repair (This tank may attempt to repair an additional critical card each turn), Sixth Sense (At the start of the Shooting Phase, roll a die. On a Hit or Critical Hit this tank may make a single move. This move does not increase its movement token).",
         modifiers: [],
         abilities: [
             { id: "additional_critical_repair", value: 1 },
@@ -3201,7 +3201,7 @@ window.WOT_CATALOG = {
         name: "Andrey Habiulin",
         points: 8,
         type: "Gunner",
-        effect: "Snap Shot (Tank without Assault Gun: +2 Initiative during the shooting phase), Concealment (+1 Survivability while in Cover).",
+        effect: "Snap Shot (Tank without Assault Gun: +2 Initiative during the Shooting Phase), Concealment (+1 Survivability while in Cover).",
         modifiers: [
             { stat: "initiative", value: 2, phase: "shooting", condition: "without_assault_gun" },
             { stat: "survivability", value: 1, condition: "in_cover" }
@@ -3217,7 +3217,7 @@ window.WOT_CATALOG = {
         name: "Maria Boyko",
         points: 4,
         type: "Gunner",
-        effect: "Snap Shot (Tank without Assault Gun: +2 Initiative during the shooting phase), Repair (This tank may attempt to repair an additional critical card each turn).",
+        effect: "Snap Shot (Tank without Assault Gun: +2 Initiative during the Shooting Phase), Repair (This tank may attempt to repair an additional critical card each turn).",
         modifiers: [{ stat: "initiative", value: 2, phase: "shooting", condition: "without_assault_gun" }],
         abilities: [{ id: "additional_critical_repair", value: 1 }],
         restrictions: { allOf: [{ type: "nation", value: "Soviet" }] },
