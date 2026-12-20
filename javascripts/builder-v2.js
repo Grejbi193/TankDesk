@@ -499,7 +499,20 @@
       ).trim();
     }).filter(Boolean);
   }
-
+  
+  function currentModifiedFirepower(tank, unit, currentSlotIndex) {
+    if (!unit) return Number(tank.firepower) || 0;
+  
+    const modifiers = upgradeModifiers(unit, tank);
+  
+    return modifiers
+      .filter((modifier) => modifier.stat === "firepower")
+      .reduce(
+        (total, modifier) => total + Number(modifier.value || 0),
+        Number(tank.firepower) || 0
+      );
+  }
+  
   function compatibleUpgrade(tank, upgrade, unit, currentSlotIndex) {
     const restrictions = upgrade.restrictions;
   
@@ -509,7 +522,7 @@
     const tankName = normalize(tank.name);
     const nation = normalize(tank.nation);
     const tankType = normalize(tank.tankType);
-    const firepower = Number(tank.firepower) || 0;
+    const firepower = currentModifiedFirepower(tank, unit, currentSlotIndex);
     const abilities = tankAbilities(tank).map(normalize);
   
     const nationAliases = {
@@ -947,7 +960,15 @@
       )
     };
 
-    const modifiers = upgradeModifiers(unit, tank);
+    const modifiers = upgradeModifiers(
+      {
+        ...unit,
+        upgradeSlots: (unit.upgradeSlots || []).filter(
+          (_, index) => index !== currentSlotIndex
+        )
+      },
+      tank
+    );
 
     modifiers.forEach(({ stat, value, phase }) => {
       if (stat === "initiative") {
