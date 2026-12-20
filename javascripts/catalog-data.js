@@ -3297,7 +3297,7 @@ window.WOT_CATALOG = {
         id: 192, name: "Ford GAA", points: 2, type: "Engine",
         effect: "+2 Initiative during the Movement Phase",
         modifiers: [{ stat: "initiative", value: 2, phase: "movement" }],
-        abilities: [], restrictions: { anyof: [{ type: "tank", value: "M4A3E2 Sherman Jumbo" }, { type: "tank", value: "M4A3E8 Sherman" }] },
+        abilities: [], restrictions: { anyOf: [{ type: "tank", value: "M4A3E2 Sherman Jumbo" }, { type: "tank", value: "M4A3E8 Sherman" }] },
         removeAbilities: [], availability: "", unique: 0
     }
     ],
