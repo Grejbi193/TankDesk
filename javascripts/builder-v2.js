@@ -523,7 +523,7 @@
     const nation = normalize(tank.nation);
     const tankType = normalize(tank.tankType);
     const firepower = currentModifiedFirepower(tank, unit, currentSlotIndex);
-    const abilities = tankAbilities(tank).map(normalize);
+    const abilities = modifiedTankAbilities(unit, tank).map(normalize);
   
     const nationAliases = {
       american: ["american", "unitedstates", "us", "usa"],
@@ -693,7 +693,9 @@
         }
   
         case "stat": {
-          const actual = Number(tank[rule.stat]);
+          const actual = rule.stat === "firepower"
+            ? firepower
+            : Number(tank[rule.stat]);
           const expected = Number(value);
   
           if (!Number.isFinite(actual) || !Number.isFinite(expected)) {
