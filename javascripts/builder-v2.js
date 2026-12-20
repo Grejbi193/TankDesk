@@ -960,15 +960,7 @@
       )
     };
 
-    const modifiers = upgradeModifiers(
-      {
-        ...unit,
-        upgradeSlots: (unit.upgradeSlots || []).filter(
-          (_, index) => index !== currentSlotIndex
-        )
-      },
-      tank
-    );
+    const modifiers = upgradeModifiers(unit, tank);
 
     modifiers.forEach(({ stat, value, phase }) => {
       if (stat === "initiative") {
